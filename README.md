@@ -1,7 +1,7 @@
-# Python Dry Run Lab
+# Python Training
 
-Open `index.html` in a browser. The student edition runs offline with no installation.
+A static training hub with nine PDF guides, a starter worksheet, and the interactive Python Dry Run Lab.
 
-Choose an exercise, trace the Python code by hand, then enter the predicted output one line at a time. Use **Check answer** to compare your prediction. The lab saves answers, notes, and progress in the current browser when local storage is available.
+Open `index.html` to browse the training materials. The lab is available at `dry-run/index.html`.
 
-The current release includes nine Foundation exercises covering variables, expressions and strings, and conditions.
+The GitHub Pages site publishes from the root of `main`.
