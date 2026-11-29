@@ -1,4 +1,4 @@
-# Python Training
+# Python Programming 123
 
 A static training hub with nine PDF guides, a starter worksheet, and the interactive Python Dry Run Lab.
 
