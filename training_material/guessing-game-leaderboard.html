@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guessing Game Leaderboard | Python Programming 123</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../">Python Programming 123</a><nav aria-label="Main"><a href="../#materials">Materials</a><a href="../dry-run/">Dry Run Lab</a></nav></div></header>
+<main class="wrap worksheet">
+<h1>Build a guessing game leaderboard</h1>
+<p>Extend your number guessing game so players can see who found the secret number in the fewest attempts.</p>
+<section>
+<h2>Record each completed round</h2>
+<p>Create an empty list before the replay loop. At the start of each round, reset <code>attempts</code> to zero. Increase it for each valid guess, including the correct guess. When the player guesses correctly, append a dictionary with their name and number of attempts.</p>
+<pre><code>scores.append({"name": player_name, "attempts": attempts})</code></pre>
+</section>
+<section>
+<h2>Sort by attempts</h2>
+<p>Import <code>itemgetter</code> from Python's standard library module <code>operator</code>. The expression <code>itemgetter("attempts")</code> gives <code>sorted()</code> a function that reads the attempt count from each dictionary. <code>sorted()</code> returns a new list in ascending order. Ties keep their original order.</p>
+<pre><code>from operator import itemgetter
+
+scores = [
+    {"name": "Mia", "attempts": 5},
+    {"name": "Leo", "attempts": 2},
+    {"name": "Ava", "attempts": 2},
+]
+
+leaderboard = sorted(scores, key=itemgetter("attempts"))
+for position, score in enumerate(leaderboard, start=1):
+    print(f"{position}. {score['name']}: {score['attempts']} guesses")</code></pre>
+<details><summary>Check your predicted output</summary><pre>1. Leo: 2 guesses
+2. Ava: 2 guesses
+3. Mia: 5 guesses</pre></details>
+</section>
+<section>
+<h2>Add it to your game</h2>
+<ol>
+<li>Add the import and create <code>scores = []</code> before your first round.</li>
+<li>Record a score only after a win, then print the sorted leaderboard.</li>
+<li>Play three rounds in the same run. Check that the fewest guesses come first and that tied players appear in the order they finished.</li>
+<li>Try displaying only the first three scores using <code>leaderboard[:3]</code>.</li>
+</ol>
+<p>The list lasts for one program run. Restarting the game starts a fresh leaderboard.</p>
+</section>
+</main>
+</body>
+</html>
