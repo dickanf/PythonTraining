@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save and Update the Guessing Game Leaderboard | Python Programming 123</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../">Python Programming 123</a><nav aria-label="Main"><a href="../#materials">Materials</a><a href="../dry-run/">Dry Run Lab</a></nav></div></header>
+<main class="wrap worksheet">
+<h1>Save and update the guessing game leaderboard</h1>
+<p>Use the JSON file-reading skills you already know to carry scores from one game to the next.</p>
+<section>
+<h2>Start with saved scores</h2>
+<p>Save this starter data as <code>leaderboard.json</code>. Run your Python script from the same folder.</p>
+<pre><code>[
+    {"name": "Mia", "attempts": 5},
+    {"name": "Leo", "attempts": 2},
+    {"name": "Ava", "attempts": 2}
+]</code></pre>
+</section>
+<section>
+<h2>Load, sort, add, and save</h2>
+<p><code>json.load()</code> turns the file into a Python list of dictionaries. <code>itemgetter("attempts", "name")</code> makes Python rank by fewest attempts first and compare names alphabetically when attempt counts match. <code>scores.sort()</code> updates the list in place.</p>
+<pre><code>import json
+from operator import itemgetter
+
+def show_leaderboard(scores):
+    scores.sort(key=itemgetter("attempts", "name"))
+    for position, score in enumerate(scores, start=1):
+        print(f"{position}. {score['name']}: {score['attempts']} guesses")
+
+with open("leaderboard.json", encoding="utf-8") as file:
+    scores = json.load(file)
+
+print("Saved leaderboard")
+show_leaderboard(scores)
+
+player_name = input("Player name (Enter to view only): ").strip()
+if player_name:
+    attempts = int(input("How many guesses did the player take? "))
+    scores.append({"name": player_name, "attempts": attempts})
+
+    print("Updated leaderboard")
+    show_leaderboard(scores)
+
+    with open("leaderboard.json", "w", encoding="utf-8") as file:
+        json.dump(scores, file, indent=4)</code></pre>
+<p>Enter a positive whole number for attempts. The program appends one result for each completed round, sorts the full list again, then saves that sorted list back to the file.</p>
+</section>
+<section>
+<h2>Check the results</h2>
+<ol>
+<li>Run the script and add Noah with 3 guesses. Check that Noah appears between Leo and Mia.</li>
+<li>Restart the script and add Ben with 2 guesses. Check that Ava, Ben, and Leo appear in that order.</li>
+<li>Restart again and press Enter at the name prompt. Check that the saved leaderboard shows Ava, Ben, Leo, Noah, and Mia.</li>
+<li>In your guessing game, use the player name and attempt count from the finished round in place of the two input prompts. Append, sort, and save after each win.</li>
+</ol>
+</section>
+</main>
+</body>
+</html>

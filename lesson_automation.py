@@ -27,7 +27,10 @@ def prepare(root, first_class, today, agent):
     context = {
         'class_date': session,
         'audience': 'Beginning Python students',
-        'previous_topics': 'Number guessing game, then a leaderboard using operator.itemgetter',
+        'previous_topics': (
+            'Number guessing game, reading records from JSON, sorting a leaderboard with '
+            'operator.itemgetter, and appending, sorting, and saving new leaderboard results'
+        ),
         'homepage': homepage,
     }
     plan = agent('planner', 'Propose one follow-up topic and learning objectives. Avoid repeating listed lessons.', context)
