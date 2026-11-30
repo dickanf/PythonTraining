@@ -23,15 +23,15 @@ class LessonAutomationTests(unittest.TestCase):
             'APPROVED',
         ])
 
-    def test_biweekly_draft_is_reviewed_linked_and_only_created_once(self):
+    def test_weekly_draft_is_reviewed_linked_and_only_created_once(self):
         self.assertFalse(prepare(self.root, self.first, date(2026, 11, 30), self.agent))
         self.agent.assert_not_called()
-        self.assertTrue(prepare(self.root, self.first, date(2026, 12, 16), self.agent))
+        self.assertTrue(prepare(self.root, self.first, date(2026, 12, 9), self.agent))
         self.assertEqual([call.args[0] for call in self.agent.call_args_list],
                          ['planner', 'writer', 'reviewer'])
-        self.assertIn('training_material/class-2026-12-15.html', self.index.read_text())
-        self.assertIn('&lt;example&gt;', (self.materials / 'class-2026-12-15.html').read_text())
-        self.assertFalse(prepare(self.root, self.first, date(2026, 12, 28), self.agent))
+        self.assertIn('training_material/class-2026-12-08.html', self.index.read_text())
+        self.assertIn('&lt;example&gt;', (self.materials / 'class-2026-12-08.html').read_text())
+        self.assertFalse(prepare(self.root, self.first, date(2026, 12, 14), self.agent))
         self.assertEqual(self.agent.call_count, 3)
 
     def test_reviewer_rejection_leaves_site_untouched(self):

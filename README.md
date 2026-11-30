@@ -6,14 +6,14 @@ Open `index.html` to browse the training materials. The lab is available at `dry
 
 The GitHub Pages site publishes from the root of `main`.
 
-## Biweekly lesson preparation
+## Weekly lesson preparation
 
 The first follow-up lesson extends the guessing game with a leaderboard using
 `operator.itemgetter`. Find it under **Class lessons** on the homepage.
 
 Run the lesson automation from a local scheduler, once daily with overlapping
 runs disabled. Choose the date of the first class to automate. The runner
-prepares one lesson for the current 14-day interval starting on that date.
+prepares one lesson for the current 7-day interval starting on that date.
 It skips intervals already linked from the homepage.
 
 ```powershell

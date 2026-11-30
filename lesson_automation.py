@@ -1,4 +1,4 @@
-"""Prepare a biweekly lesson with a configured local agent command."""
+"""Prepare a weekly lesson with a configured local agent command."""
 
 import argparse
 from datetime import date
@@ -12,10 +12,10 @@ MARKER = '<!-- automated lessons -->'
 
 
 def prepare(root, first_class, today, agent):
-    weeks = (today - first_class).days
-    if weeks < 0:
+    days_since_first_class = (today - first_class).days
+    if days_since_first_class < 0:
         return False
-    session = first_class.fromordinal(today.toordinal() - weeks % 14).isoformat()
+    session = first_class.fromordinal(today.toordinal() - days_since_first_class % 7).isoformat()
     index = root / 'index.html'
     homepage = index.read_text(encoding='utf-8')
     target = f'training_material/class-{session}.html'
