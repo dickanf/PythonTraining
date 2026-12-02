@@ -1,0 +1,15 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.395
+A saved leaderboard is a list of dictionaries.
+Import JSON, then load the file before adding a
+result.
+
+00:00:07.495 --> 00:00:13.461
+Append the new score and sort by attempts. When
+attempts are equal, the name decides the order.
+
+00:00:14.561 --> 00:00:21.188
+Dump the updated list back to the file. Try
+closing and reopening your program to confirm the
+score survives.

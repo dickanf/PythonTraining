@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.792
+A score records a name and a number of attempts.
+Decide what a better score means before writing
+the sort.
+
+00:00:06.892 --> 00:00:13.912
+Use item getter on the attempts field. Sorted
+makes a new ranked list. Sam comes first with two
+attempts.
+
+00:00:15.012 --> 00:00:21.535
+Enumerate from one to print the rank. Try an equal
+score and decide whether the leaderboard needs a
+tie breaker.

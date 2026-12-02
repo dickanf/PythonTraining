@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.105
+Create a Tk window and place a label inside it.
+Pack adds the label to the layout so it can
+appear.
+
+00:00:07.205 --> 00:00:14.099
+The button stores a reference to say hello. When
+you click it, the event loop runs the function and
+the label changes.
+
+00:00:15.199 --> 00:00:22.999
+Add an entry widget, then use its get method
+inside the button function. Change the label to
+greet the person who typed a name.

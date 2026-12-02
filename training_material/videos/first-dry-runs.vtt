@@ -1,0 +1,15 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.299
+A dry run means tracing the code by hand. Start
+with score equal to three. Adding two makes the
+printed answer five.
+
+00:00:08.399 --> 00:00:14.225
+Five is greater than or equal to five, so this
+program prints Pass. The else branch is skipped.
+
+00:00:15.325 --> 00:00:23.264
+Range of three gives zero, one and two. Update the
+total after each iteration, then compare your
+predictions in the Dry Run Lab.

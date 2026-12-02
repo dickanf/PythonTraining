@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.336
+JSON is a text format for structured data. This
+object has a player name, a list of guesses and a
+boolean setting.
+
+00:00:08.436 --> 00:00:16.015
+Import JSON and load the file. The guesses value
+is a Python list, so index minus one reads its
+final item.
+
+00:00:17.115 --> 00:00:24.660
+Append an item and dump the dictionary back to the
+file. Check double quotes and commas if Python
+reports a JSON decode error.

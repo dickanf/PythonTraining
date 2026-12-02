@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.987
+A syntax error stops Python from reading the
+program. Dividing by zero raises an error while
+the program is running.
+
+00:00:08.087 --> 00:00:14.703
+The last line tells you the exception type. Here,
+integer conversion cannot turn the word twelve
+into digits.
+
+00:00:15.803 --> 00:00:23.185
+Reproduce the error first. Make one targeted
+change, run it again, and compare the output with
+what you expected.

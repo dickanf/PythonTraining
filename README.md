@@ -27,3 +27,24 @@ writer returns a JSON draft, and the reviewer returns `APPROVED` or feedback.
 A successful run adds the worksheet and links it from the local homepage.
 
 Run the checks with `python -B -m unittest -v`.
+
+## Training videos
+
+Each topic under **Training materials** has a **Watch training video** player with
+English narration and optional captions. These are short companions to the
+original guides and worksheets. Open the linked lesson for the full material.
+
+To rebuild the videos on Windows, use the neighbouring OpenMontage checkout
+with its Python virtual environment, FFmpeg, and the Piper `en_US-lessac-medium`
+voice installed. From the PythonTraining checkout:
+
+```powershell
+$montage = (Resolve-Path ../openmontage).Path
+$env:Path = "$montage\.venv\Scripts;$env:Path"
+& "$montage\.venv\Scripts\python.exe" video_lessons/render_lessons.py --skip-existing
+```
+
+The first run of voice setup uses OpenMontage's virtual environment.
+Run `python -m piper.download_voices --download-dir .venv/models en_US-lessac-medium`
+from the OpenMontage folder with that environment active. Videos render locally.
+`video_lessons/lessons.json` contains the lesson scripts and source references.

@@ -1,0 +1,15 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.638
+Write a print statement and save it as hello dot
+py. In Notepad, check that the filename does not
+end in dot txt.
+
+00:00:08.738 --> 00:00:14.344
+Use dir to check that your file is in the current
+folder. Then run Python followed by the file name.
+
+00:00:15.444 --> 00:00:24.368
+Change the text inside the quotes. Save the file
+and run the command again. If Python is not found,
+check your installation before changing the code.

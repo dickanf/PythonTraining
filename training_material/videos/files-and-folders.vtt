@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.500
+Create a practice folder and join the folder name
+to the file name. The resulting path works with
+your operating system.
+
+00:00:07.600 --> 00:00:15.189
+Open with mode W to write. Be careful because it
+replaces existing contents. The with block closes
+the file for you.
+
+00:00:16.289 --> 00:00:23.613
+Read the contents back to verify your work.
+Experiment with append mode on the practice file
+to see how it keeps earlier lines.

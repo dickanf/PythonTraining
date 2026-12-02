@@ -1,0 +1,15 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.360
+Sleep pauses this program for about half a second.
+It is useful for a simple demonstration or a
+countdown.
+
+00:00:07.460 --> 00:00:14.111
+Local time gives clock components. Format them as
+hours, minutes and seconds for a readable display.
+
+00:00:15.211 --> 00:00:21.746
+Read the performance counter before and after the
+work. Subtract the first number from the second to
+get elapsed seconds.

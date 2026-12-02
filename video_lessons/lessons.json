@@ -1,0 +1,302 @@
+[
+  {
+    "id": "saved-leaderboard",
+    "title": "Save and update the leaderboard",
+    "source": "training_material/saved-guessing-game-leaderboard.html",
+    "scenes": [
+      {
+        "heading": "Load the saved scores",
+        "point": "Use a list of player records, one dictionary per score.",
+        "example": "with open(\"leaderboard.json\", encoding=\"utf-8\") as file:\n    scores = json.load(file)",
+        "narration": "A saved leaderboard is a list of dictionaries. Import JSON, then load the file before adding a result."
+      },
+      {
+        "heading": "Add a score and rank it",
+        "point": "Fewest attempts first. Use the name to break a tie.",
+        "example": "scores.append({\"name\": \"Ada\", \"attempts\": 3})\nscores.sort(key=itemgetter(\"attempts\", \"name\"))",
+        "narration": "Append the new score and sort by attempts. When attempts are equal, the name decides the order."
+      },
+      {
+        "heading": "Save and check",
+        "point": "Open the game again. The new score should still be there.",
+        "example": "with open(\"leaderboard.json\", \"w\", encoding=\"utf-8\") as file:\n    json.dump(scores, file, indent=4)",
+        "narration": "Dump the updated list back to the file. Try closing and reopening your program to confirm the score survives."
+      }
+    ]
+  },
+  {
+    "id": "guessing-game-leaderboard",
+    "title": "Guessing game leaderboard",
+    "source": "training_material/guessing-game-leaderboard.html",
+    "scenes": [
+      {
+        "heading": "What counts as a better score?",
+        "point": "A player who guesses correctly in fewer tries ranks higher.",
+        "example": "scores = [{\"name\": \"Ada\", \"attempts\": 4},\n          {\"name\": \"Sam\", \"attempts\": 2}]",
+        "narration": "A score records a name and a number of attempts. Decide what a better score means before writing the sort."
+      },
+      {
+        "heading": "Sort by attempts",
+        "point": "itemgetter tells sorted which field to compare.",
+        "example": "from operator import itemgetter\nranked = sorted(scores, key=itemgetter(\"attempts\"))\nprint(ranked[0][\"name\"])  # Sam",
+        "narration": "Use item getter on the attempts field. Sorted makes a new ranked list. Sam comes first with two attempts."
+      },
+      {
+        "heading": "Give each player a rank",
+        "point": "Add a tie and predict the output before you run it.",
+        "example": "for place, score in enumerate(ranked, start=1):\n    print(place, score[\"name\"], score[\"attempts\"])",
+        "narration": "Enumerate from one to print the rank. Try an equal score and decide whether the leaderboard needs a tie breaker."
+      }
+    ]
+  },
+  {
+    "id": "first-dry-runs",
+    "title": "First dry runs",
+    "source": "training_material/first-dry-runs.html",
+    "scenes": [
+      {
+        "heading": "Predict before pressing Run",
+        "point": "Write down the value of each variable after each line.",
+        "example": "score = 3\nscore = score + 2\nprint(score)",
+        "narration": "A dry run means tracing the code by hand. Start with score equal to three. Adding two makes the printed answer five."
+      },
+      {
+        "heading": "Follow the branch",
+        "point": "Evaluate the condition. Trace only the branch that runs.",
+        "example": "score = 5\nif score >= 5:\n    print(\"Pass\")\nelse:\n    print(\"Try again\")",
+        "narration": "Five is greater than or equal to five, so this program prints Pass. The else branch is skipped."
+      },
+      {
+        "heading": "Trace a loop",
+        "point": "Track the loop variable and the total in a tiny table.",
+        "example": "total = 0\nfor number in range(3):\n    total += number\nprint(total)  # 3",
+        "narration": "Range of three gives zero, one and two. Update the total after each iteration, then compare your predictions in the Dry Run Lab."
+      }
+    ]
+  },
+  {
+    "id": "hello-world-windows",
+    "title": "Hello World on Windows",
+    "source": "training_material/Section 1 - hello_world_windows_beginner_detailed (1).pdf",
+    "scenes": [
+      {
+        "heading": "Save a Python file",
+        "point": "Create hello.py in a practice folder. Check the .py extension.",
+        "example": "# hello.py\nprint(\"Hello, Python!\")",
+        "narration": "Write a print statement and save it as hello dot py. In Notepad, check that the filename does not end in dot txt."
+      },
+      {
+        "heading": "Run it from the correct folder",
+        "point": "Open Command Prompt in the practice folder.",
+        "example": "dir\npython hello.py\n# Expected: Hello, Python!",
+        "narration": "Use dir to check that your file is in the current folder. Then run Python followed by the file name."
+      },
+      {
+        "heading": "Make a small change",
+        "point": "Change the message, save, and run again.",
+        "example": "print(\"Hello from my first script!\")",
+        "narration": "Change the text inside the quotes. Save the file and run the command again. If Python is not found, check your installation before changing the code."
+      }
+    ]
+  },
+  {
+    "id": "reading-python-errors",
+    "title": "Reading Python errors",
+    "source": "training_material/python_errors_and_debugging_guide (1).pdf",
+    "scenes": [
+      {
+        "heading": "Name the kind of problem",
+        "point": "Syntax breaks the grammar. Runtime errors happen during execution. Logic gives a wrong answer.",
+        "example": "print(\"Hello\"     # SyntaxError\n10 / 0            # ZeroDivisionError",
+        "narration": "A syntax error stops Python from reading the program. Dividing by zero raises an error while the program is running."
+      },
+      {
+        "heading": "Work up from the last line",
+        "point": "Read the exception type and message, then find the relevant line in your file.",
+        "example": "age = int(\"twelve\")\n# ValueError: invalid literal for int()",
+        "narration": "The last line tells you the exception type. Here, integer conversion cannot turn the word twelve into digits."
+      },
+      {
+        "heading": "Fix one thing and rerun",
+        "point": "Try a normal input and a boundary input after the fix.",
+        "example": "number = int(\"12\")\nprint(number + 1)  # 13",
+        "narration": "Reproduce the error first. Make one targeted change, run it again, and compare the output with what you expected."
+      }
+    ]
+  },
+  {
+    "id": "calculator-functions",
+    "title": "Calculator functions",
+    "source": "training_material/simple_python_calculator_library_guide.pdf",
+    "scenes": [
+      {
+        "heading": "Put reusable code in a module",
+        "point": "Save your arithmetic functions in calculator.py.",
+        "example": "# calculator.py\ndef add(a, b):\n    return a + b",
+        "narration": "A module can hold functions that other programs reuse. Return a value so the caller decides how it is displayed."
+      },
+      {
+        "heading": "Import and call it",
+        "point": "Keep main.py in the same folder as calculator.py.",
+        "example": "# main.py\nimport calculator\nprint(calculator.add(10, 5))  # 15",
+        "narration": "Import the module, then call its add function with two numbers. The function returns fifteen to the caller."
+      },
+      {
+        "heading": "Check normal and failure cases",
+        "point": "Try negative numbers. Decide how division should handle zero.",
+        "example": "assert calculator.add(-2, 5) == 3\n# Practice: add subtract(), multiply(), divide()",
+        "narration": "Add subtraction, multiplication and division. Test a few normal inputs and decide how to report a zero divisor."
+      }
+    ]
+  },
+  {
+    "id": "time-in-python",
+    "title": "Time in Python",
+    "source": "training_material/python_time_beginner_notes (1).pdf",
+    "scenes": [
+      {
+        "heading": "Pause a program",
+        "point": "sleep takes seconds, including fractions of a second.",
+        "example": "import time\nprint(\"Wait...\")\ntime.sleep(0.5)\nprint(\"Done!\")",
+        "narration": "Sleep pauses this program for about half a second. It is useful for a simple demonstration or a countdown."
+      },
+      {
+        "heading": "Read the clock",
+        "point": "localtime gives local clock values. strftime formats them.",
+        "example": "now = time.localtime()\nprint(time.strftime(\"%H:%M:%S\", now))",
+        "narration": "Local time gives clock components. Format them as hours, minutes and seconds for a readable display."
+      },
+      {
+        "heading": "Measure elapsed time",
+        "point": "Use perf_counter for durations such as a game round.",
+        "example": "start = time.perf_counter()\ntime.sleep(0.5)\nprint(round(time.perf_counter() - start, 2))",
+        "narration": "Read the performance counter before and after the work. Subtract the first number from the second to get elapsed seconds."
+      }
+    ]
+  },
+  {
+    "id": "files-and-folders",
+    "title": "Files and folders",
+    "source": "training_material/python_os_file_notes (1).pdf",
+    "scenes": [
+      {
+        "heading": "Build a path",
+        "point": "Use os.path.join so Python handles the path separators.",
+        "example": "import os\nos.makedirs(\"practice\", exist_ok=True)\npath = os.path.join(\"practice\", \"notes.txt\")",
+        "narration": "Create a practice folder and join the folder name to the file name. The resulting path works with your operating system."
+      },
+      {
+        "heading": "Write and close safely",
+        "point": "Mode w creates or replaces a file. Use a disposable example.",
+        "example": "with open(path, \"w\", encoding=\"utf-8\") as file:\n    file.write(\"First note\\n\")",
+        "narration": "Open with mode W to write. Be careful because it replaces existing contents. The with block closes the file for you."
+      },
+      {
+        "heading": "Read it back",
+        "point": "Try append mode separately and compare the results.",
+        "example": "with open(path, \"r\", encoding=\"utf-8\") as file:\n    print(file.read())",
+        "narration": "Read the contents back to verify your work. Experiment with append mode on the practice file to see how it keeps earlier lines."
+      }
+    ]
+  },
+  {
+    "id": "json-for-students",
+    "title": "JSON for students",
+    "source": "training_material/json_student_guide (1).pdf",
+    "scenes": [
+      {
+        "heading": "Objects and arrays",
+        "point": "An object uses keys. An array keeps items in order.",
+        "example": "{\"player\": \"Ada\", \"guesses\": [50, 25, 37],\n \"sound\": true}",
+        "narration": "JSON is a text format for structured data. This object has a player name, a list of guesses and a boolean setting."
+      },
+      {
+        "heading": "Load JSON into Python",
+        "point": "JSON objects become dictionaries, and arrays become lists.",
+        "example": "import json\nwith open(\"player.json\", encoding=\"utf-8\") as file:\n    player = json.load(file)\nprint(player[\"guesses\"][-1])  # 37",
+        "narration": "Import JSON and load the file. The guesses value is a Python list, so index minus one reads its final item."
+      },
+      {
+        "heading": "Update and write",
+        "point": "Save with json.dump. Validate before assuming the file is good.",
+        "example": "player[\"guesses\"].append(38)\nwith open(\"player.json\", \"w\", encoding=\"utf-8\") as file:\n    json.dump(player, file, indent=2)",
+        "narration": "Append an item and dump the dictionary back to the file. Check double quotes and commas if Python reports a JSON decode error."
+      }
+    ]
+  },
+  {
+    "id": "guessing-game-lesson-plan",
+    "title": "Guessing game lesson plan",
+    "source": "training_material/guessing_game_process_flow_6_lessons (1).pdf",
+    "scenes": [
+      {
+        "heading": "Map a complete round",
+        "point": "Start the game, choose a secret, take guesses, then show results.",
+        "example": "Start -> Choose secret -> Read guess\n      -> Give hint or finish -> Show results",
+        "narration": "Draw the normal player journey before writing code. A round starts by choosing a secret and ends by showing the result."
+      },
+      {
+        "heading": "Draw the repeating decision",
+        "point": "A wrong guess loops back. A correct answer finishes the round.",
+        "example": "if guess == secret:\n    finish_round()\nelif guess < secret:\n    print(\"Try higher\")\nelse:\n    print(\"Try lower\")",
+        "narration": "Compare the guess with the secret. A wrong guess gets a hint and returns to input. A correct guess stops the loop."
+      },
+      {
+        "heading": "Add the other paths",
+        "point": "Plan invalid input, attempts, timing and a new round.",
+        "example": "Invalid guess -> Explain -> Read guess again\nCorrect guess -> Show time and attempts\nNew game      -> Reset round state",
+        "narration": "Walk through an invalid guess and a correct guess on paper. Then check what must reset when the player starts another round."
+      }
+    ]
+  },
+  {
+    "id": "guessing-game-ui-ux",
+    "title": "Guessing game UI and UX",
+    "source": "training_material/guess_the_number_ui_ux_classroom (1).pdf",
+    "scenes": [
+      {
+        "heading": "Make the next action obvious",
+        "point": "Explain the number range and use a clear submit label.",
+        "example": "Guess a number from 1 to 100\nYour guess: [ 50 ]  [ Check guess ]",
+        "narration": "A clear interface tells the player what to enter and how to submit it. Give the button a label that describes the action."
+      },
+      {
+        "heading": "Give useful feedback",
+        "point": "Explain whether to guess higher or lower. Keep the field easy to use.",
+        "example": "Too low. Try a higher number.\nAttempts: 1",
+        "narration": "After the player guesses fifty, give a higher hint if the answer is above it. Keep feedback close to the input."
+      },
+      {
+        "heading": "Test with a classmate",
+        "point": "Watch whether they can play and restart without help.",
+        "example": "Try: empty input, letters, out-of-range,\n     wrong guesses, correct guess, new game.",
+        "narration": "Ask a classmate to try the game without instructions. Note any point where they hesitate, then improve one message or control."
+      }
+    ]
+  },
+  {
+    "id": "tkinter-teaching-handbook",
+    "title": "Tkinter teaching handbook",
+    "source": "training_material/Tkinter_GUI_Teaching_Handbook (1).pdf",
+    "scenes": [
+      {
+        "heading": "Build a window and a label",
+        "point": "Widgets live inside a window. A layout method makes them visible.",
+        "example": "import tkinter as tk\nroot = tk.Tk()\nresult = tk.Label(root, text=\"Ready\")\nresult.pack(padx=12, pady=8)",
+        "narration": "Create a Tk window and place a label inside it. Pack adds the label to the layout so it can appear."
+      },
+      {
+        "heading": "Respond to a button click",
+        "point": "Pass a function to command. The event loop calls it later.",
+        "example": "def say_hello():\n    result.config(text=\"Hello!\")\n\ntk.Button(root, text=\"Say hello\", command=say_hello).pack()\nroot.mainloop()",
+        "narration": "The button stores a reference to say hello. When you click it, the event loop runs the function and the label changes."
+      },
+      {
+        "heading": "Try a small extension",
+        "point": "Add an Entry widget and show the value when you click.",
+        "example": "name = entry.get()\nresult.config(text=f\"Hello, {name}!\")",
+        "narration": "Add an entry widget, then use its get method inside the button function. Change the label to greet the person who typed a name."
+      }
+    ]
+  }
+]
