@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.900
+What will this Python loop print?
+Let's dry-run it.
+
+00:00:05.300 --> 00:00:09.700
+The total starts at 0.
+We'll track it on the board.
+
+00:00:10.000 --> 00:00:13.855
+The loop starts at 1 and stops before 4.
+
+00:00:16.000 --> 00:00:21.900
+First, add 1 to 0.
+Python prints 1.
+
+00:00:22.300 --> 00:00:27.800
+Next, add 2 to the previous total.
+This time it prints 3.
+
+00:00:28.000 --> 00:00:32.900
+Finally, number is 3.
+What will Python print this time?
+
+00:00:35.400 --> 00:00:41.666
+3 + 3 is 6. The indented print line
+runs on every pass.
+
+00:00:43.000 --> 00:00:49.603
+Your turn. Change the stop value
+from 4 to 5 and trace the loop again.

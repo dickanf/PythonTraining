@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:08.009
+Load the JSON file into Python. The outer
+object is a dictionary. Use its players
+
+00:00:08.009 --> 00:00:09.740
+key to get the list.
+
+00:00:13.000 --> 00:00:19.901
+Loop over players. Each pass gives you one
+player record. Count its guesses with len,
+
+00:00:19.901 --> 00:00:22.256
+and print the name and count.
+
+00:00:25.000 --> 00:00:31.762
+The loop follows the list order. Mia has
+five guesses, Leo has two, and Ava has
+
+00:00:31.762 --> 00:00:35.700
+three. Try the full exercise in the
+worksheet.

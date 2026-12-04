@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:07.086
+Show the range above the input and use a
+button that names the action. Here, the
+
+00:00:07.086 --> 00:00:08.607
+player enters fifty.
+
+00:00:13.000 --> 00:00:19.241
+If fifty is too low, say so and give the
+next step. Keep the attempt count where
+
+00:00:19.241 --> 00:00:20.958
+the player can see it.
+
+00:00:25.000 --> 00:00:32.110
+Try letters as input. Explain how to fix
+the entry, and keep the attempt count at
+
+00:00:32.110 --> 00:00:32.461
+one.

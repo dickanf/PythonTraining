@@ -1,0 +1,28 @@
+{
+  "title": "Validate decimal input",
+  "lessonUrl": "https://dickanf.github.io/PythonTraining/training_material/input-validation.html#float",
+  "panels": [
+    [
+      "Convert text to a float",
+      [
+        "seconds = float(raw)",
+        "\"12.5\" becomes 12.5",
+        "Catch ValueError for \"twelve\""
+      ]
+    ],
+    [
+      "Check the allowed range",
+      [
+        "0 <= seconds <= 120",
+        "Reject 121, nan, and inf"
+      ]
+    ],
+    [
+      "Retry until valid",
+      [
+        "Bad value: ask again",
+        "Valid input: 12.5 seconds"
+      ]
+    ]
+  ]
+}

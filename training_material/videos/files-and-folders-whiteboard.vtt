@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:07.306
+Create the practice folder if needed, then
+build the path to notes dot text inside
+
+00:00:07.306 --> 00:00:07.537
+it.
+
+00:00:13.000 --> 00:00:19.132
+Open the path in write mode inside a with
+block, then write the note. Leaving the
+
+00:00:19.132 --> 00:00:20.797
+block closes the file.
+
+00:00:25.000 --> 00:00:31.351
+Open the same path in read mode. Reading
+the file recovers the words you saved.

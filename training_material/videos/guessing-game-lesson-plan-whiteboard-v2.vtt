@@ -1,0 +1,39 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.100
+Alice guesses 50. Too high.
+
+00:00:03.100 --> 00:00:05.100
+What happens next?
+
+00:00:05.600 --> 00:00:08.600
+Alice opens the game and starts a round.
+
+00:00:08.600 --> 00:00:12.891
+The game picks a secret number
+and starts the timer.
+
+00:00:14.000 --> 00:00:16.350
+50 is too high.
+
+00:00:17.200 --> 00:00:19.882
+25 is too low.
+
+00:00:21.600 --> 00:00:25.522
+A hint sends Alice back
+to submit another guess.
+
+00:00:30.100 --> 00:00:32.813
+37 is correct.
+
+00:00:33.750 --> 00:00:39.000
+The timer stops at 8.52 seconds,
+after 3 attempts.
+
+00:00:40.250 --> 00:00:44.186
+Process design puts the activities
+in order.
+
+00:00:46.000 --> 00:00:50.497
+Which steps belong to Alice,
+and which belong to the game?

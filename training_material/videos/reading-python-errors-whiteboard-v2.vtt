@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:07.956
+A syntax error means Python cannot parse
+the code. This if line is missing a colon.
+
+00:00:07.956 --> 00:00:10.219
+Add it so the code can run.
+
+00:00:13.000 --> 00:00:19.658
+A runtime error happens while the code is
+running. Converting the word twelve raises
+
+00:00:19.658 --> 00:00:22.907
+value error. Use digits for this example.
+
+00:00:25.000 --> 00:00:31.399
+A logic error can run without an
+exception. Multiplying five by two gives
+
+00:00:31.399 --> 00:00:35.080
+ten. We meant to add two, so expect seven.

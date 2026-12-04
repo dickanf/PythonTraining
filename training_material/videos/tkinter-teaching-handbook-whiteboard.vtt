@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:05.780
+Create a label in the Tkinter window with
+the starting text Ready.
+
+00:00:13.000 --> 00:00:19.254
+Connect the button to say hello. When the
+button is clicked, the function updates
+
+00:00:19.254 --> 00:00:20.721
+the existing label.
+
+00:00:25.000 --> 00:00:31.337
+Start the event loop and click the button.
+The label changes from Ready to Hello.

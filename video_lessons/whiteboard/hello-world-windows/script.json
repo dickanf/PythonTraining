@@ -1,0 +1,20 @@
+[
+  [
+    1,
+    11.7,
+    "Save a file called hello dot pie. The print line tells Python what to display.",
+    "Save a file called hello dot pie. The print line tells Python what to display."
+  ],
+  [
+    13,
+    23.7,
+    "In the terminal, open the folder that contains the file. Type dir to check, then run python hello dot pie.",
+    "In the terminal, open the folder that contains the file. Type dir to check, then run python hello dot pie."
+  ],
+  [
+    25,
+    35.7,
+    "Change the message and save the file. Run the same command again to see the new output.",
+    "Change the message and save the file. Run the same command again to see the new output."
+  ]
+]

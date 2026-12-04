@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Whiteboard lesson renderer</title>
+<style>
+  body { margin: 0; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<canvas id="board" width="1920" height="1080"></canvas>
+<script type="module">
+  import { build } from './film.js';
+  const film = await build();
+  const context = document.querySelector('#board').getContext('2d');
+  window.DUR = film.dur;
+  window.EV = film.ev;
+  window.render = time => film.render(context, time);
+  window.READY = true;
+</script>
+</html>

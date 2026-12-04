@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop through JSON arrays | Python Programming 123</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../index.html">Python Programming 123</a><nav aria-label="Main"><a href="../index.html#materials">Materials</a><a href="../dry-run/index.html">Dry Run Lab</a></nav></div></header>
+<main class="wrap worksheet">
+<h1>Loop through JSON arrays</h1>
+<p>This topic is part of the <a href="saved-guessing-game-leaderboard.html#loop-records">combined guessing game leaderboard class</a>.</p>
+<p>In this 35-minute class, load a guessing-game score file, loop through its player records, and calculate a result from the data.</p>
+
+<section>
+<h2>1. Read the structure (5 minutes)</h2>
+<p>Save this data as <code>scores.json</code> in the same folder as your Python script. Run the script from that folder.</p>
+<pre><code>{
+    "game": "Guess the Number",
+    "players": [
+        {"name": "Mia", "guesses": [50, 75, 62, 68, 65]},
+        {"name": "Leo", "guesses": [50, 65]},
+        {"name": "Ava", "guesses": [60, 70, 65]}
+    ]
+}</code></pre>
+<p>After <code>json.load()</code>, an object written with <code>{}</code> becomes a Python dictionary, and an array written with <code>[]</code> becomes a list. The outer dictionary has a <code>players</code> key. Its value is a list of three dictionaries, each with a name and a list of guesses.</p>
+</section>
+
+<section>
+<h2>2. Loop through the player records (10 minutes)</h2>
+<p>Before running the code, predict what <code>player</code> contains on the first and second passes through the loop.</p>
+<pre><code>import json
+
+with open("scores.json", encoding="utf-8") as file:
+    data = json.load(file)
+
+players = data["players"]
+
+for player in players:
+    name = player["name"]
+    attempts = len(player["guesses"])
+    print(f"{name}: {attempts} guesses")</code></pre>
+<p>On each pass, <code>player</code> is one dictionary. Use keys to get the fields and <code>len()</code> to count the guesses.</p>
+<pre><code>Mia: 5 guesses
+Leo: 2 guesses
+Ava: 3 guesses</code></pre>
+<p>Try predicting what <code>for key in data: print(key)</code> prints. A loop over the outer dictionary visits its keys (<code>game</code> and <code>players</code>). The loop over <code>data["players"]</code> visits the player records. If a file starts with an array instead, <code>json.load()</code> gives you the list directly.</p>
+</section>
+
+<section>
+<h2>3. Filter and total the scores (15 minutes)</h2>
+<ol>
+<li>Print the names of players who used three guesses or fewer. Expect <strong>Leo</strong> and <strong>Ava</strong>.</li>
+<li>Count all guesses across all players. Expect <strong>10</strong>.</li>
+<li>Replace the player list with <code>[]</code> and run the code again. Expect no names and a total of <strong>0</strong>.</li>
+</ol>
+<details>
+<summary>Show a worked solution</summary>
+<p>Keep the file-loading code. Replace the printing loop with this code.</p>
+<pre><code>total_guesses = 0
+
+for player in players:
+    attempts = len(player["guesses"])
+    total_guesses += attempts
+    if attempts &lt;= 3:
+        print(player["name"])
+
+print(f"Total guesses: {total_guesses}")</code></pre>
+</details>
+</section>
+
+<section>
+<h2>4. Loop inside a loop (5 minutes)</h2>
+<p>Restore the original list. Use an inner loop to count how many times players guessed <code>50</code>. Predict the answer before checking.</p>
+<details>
+<summary>Show the inner loop and answer</summary>
+<pre><code>count = 0
+
+for player in players:
+    for guess in player["guesses"]:
+        if guess == 50:
+            count += 1
+
+print(count)  # 2</code></pre>
+<p>Mia and Leo each guessed 50 once. The outer loop picks the player, and the inner loop checks every guess for that player.</p>
+</details>
+</section>
+</main>
+</body>
+</html>

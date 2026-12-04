@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced print() and f-strings | Python Programming 123</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../index.html">Python Programming 123</a><nav aria-label="Main"><a href="../index.html#materials">Materials</a><a href="../dry-run/index.html">Dry Run Lab</a></nav></div></header>
+<main class="wrap worksheet">
+<h1>Advanced print() and f-strings</h1>
+<p>In this 30-minute class, turn leaderboard records into readable output, control where it goes, and format values for display.</p>
+
+<section>
+<h2>Read the leaderboard line</h2>
+<pre><code>score = {"name": "Ava", "attempts": 2}
+print(f"{score['name']}: {score['attempts']} guesses")
+# Ava: 2 guesses</code></pre>
+<p>The <code>f</code> marks a formatted string. Python evaluates each expression inside braces. Here the expressions look up two dictionary keys. The colon after the first closing brace is literal output. A colon <em>inside</em> braces introduces a format specification. The f-string builds one string and <code>print()</code> writes it.</p>
+</section>
+
+<section>
+<h2>Every print() argument</h2>
+<pre><code>print(*objects, sep=" ", end="\n", file=None, flush=False)</code></pre>
+<dl>
+<dt><strong><code>*objects</code></strong></dt><dd>Zero or more values. Each becomes text using <code>str()</code>. <code>print()</code> by itself writes a newline.</dd>
+<dt><strong><code>sep</code></strong></dt><dd>Text between values. The default is a space.</dd>
+<dt><strong><code>end</code></strong></dt><dd>Text written after the last value. The default is a newline. Use <code>end=""</code> to stay on the same line.</dd>
+<dt><strong><code>file</code></strong></dt><dd>The output destination. <code>None</code> uses standard output. Pass an open text file or <code>sys.stderr</code> to write elsewhere.</dd>
+<dt><strong><code>flush</code></strong></dt><dd><code>True</code> forces buffered output to be written immediately. Use it when displaying progress before the next newline.</dd>
+</dl>
+<p>Pass <code>sep</code>, <code>end</code>, <code>file</code>, and <code>flush</code> by name.</p>
+<pre><code>import sys
+
+print("Ava", 2, sep=" | ")                # Ava | 2
+print("Loading", end="... ", flush=True)
+print("done")                             # Loading... done
+
+names = ["Ava", "Ben", "Leo"]
+print(*names, sep=", ")                    # Ava, Ben, Leo
+
+with open("leaderboard.txt", "w", encoding="utf-8") as output:
+    print("Ava: 2 guesses", file=output)
+
+print("No scores found", file=sys.stderr)</code></pre>
+<p><code>*names</code> passes each item as its own argument, so <code>sep</code> goes between names. The file example writes a plain-text report.</p>
+</section>
+
+<section>
+<h2>F-string formatting reference</h2>
+<p>The general pattern is <code>{expression!conversion:format_spec}</code>. Conversion and formatting are optional. The following examples use <code>name = "Ava"</code> and <code>attempts = 2</code>.</p>
+<ul>
+<li><strong>Expressions</strong> <code>f"{attempts + 1}"</code> gives <code>3</code>. Dictionary lookups and function calls work inside braces too.</li>
+<li><strong>Width and alignment</strong> <code>f"{name:&lt;10}"</code> aligns left, <code>f"{name:&gt;10}"</code> aligns right, and <code>f"{name:^10}"</code> centers in a field of at least ten characters. <code>f"{name:*^9}"</code> gives <code>***Ava***</code>.</li>
+<li><strong>Padding and signs</strong> <code>f"{attempts:03d}"</code> gives <code>002</code>. <code>f"{attempts:+d}"</code> gives <code>+2</code>.</li>
+<li><strong>Precision and grouping</strong> <code>f"{3.14159:.2f}"</code> gives <code>3.14</code>. <code>f"{12345:,}"</code> gives <code>12,345</code>. An underscore is also a grouping option. On strings, <code>f"{name:.2s}"</code> gives <code>Av</code>.</li>
+<li><strong>Numeric types</strong> Integer codes include <code>b</code> (binary), <code>c</code> (Unicode character), <code>d</code> (decimal), <code>o</code> (octal), and <code>x</code>/<code>X</code> (hex). <code>f"{255:#x}"</code> gives <code>0xff</code>. For floats, <code>f</code>/<code>F</code> give fixed point, <code>e</code>/<code>E</code> scientific notation, and <code>g</code>/<code>G</code> general format. <code>n</code> uses locale-aware number formatting. <code>f"{0.75:.0%}"</code> gives <code>75%</code>.</li>
+<li><strong>Conversions and debugging</strong> <code>!s</code> uses <code>str()</code>, <code>!r</code> uses <code>repr()</code>, and <code>!a</code> uses <code>ascii()</code>. <code>f"{name!r}"</code> shows the quotes around <code>'Ava'</code>. <code>f"{attempts=}"</code> gives <code>attempts=2</code>.</li>
+<li><strong>Literal braces and dynamic width</strong> <code>f"{{{name}}}"</code> gives <code>{Ava}</code>. With <code>width = 10</code>, <code>f"{name:&lt;{width}}"</code> uses the variable as the field width.</li>
+</ul>
+<p>Formatting changes the displayed text. The original value keeps its type and value.</p>
+</section>
+
+<section>
+<h2>Try it on the leaderboard</h2>
+<ol>
+<li>Print Ava and her attempt count in aligned columns, using a two-digit count.</li>
+<li>Print all three names on one line separated by <code> / </code>.</li>
+<li>Send the formatted Ava row to <code>leaderboard.txt</code>.</li>
+</ol>
+<details>
+<summary>Show a worked solution</summary>
+<pre><code>score = {"name": "Ava", "attempts": 2}
+row = f"{score['name']:&lt;10} {score['attempts']:02d}"
+print(row)                              # Ava        02
+print(*["Ava", "Ben", "Leo"], sep=" / ")
+
+with open("leaderboard.txt", "w", encoding="utf-8") as output:
+    print(row, file=output)</code></pre>
+</details>
+<p>Continue with the <a href="saved-guessing-game-leaderboard.html">leaderboard class</a>. For the complete syntax, see the Python references for <a href="https://docs.python.org/3/library/functions.html#print">print()</a> and <a href="https://docs.python.org/3/library/string.html#format-specification-mini-language">format specifications</a>.</p>
+</section>
+</main>
+</body>
+</html>

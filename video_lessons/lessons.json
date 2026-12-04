@@ -126,26 +126,26 @@
   },
   {
     "id": "calculator-functions",
-    "title": "Calculator functions",
+    "title": "Use the calculator library",
     "source": "training_material/simple_python_calculator_library_guide.pdf",
     "scenes": [
       {
-        "heading": "Put reusable code in a module",
-        "point": "Save your arithmetic functions in calculator.py.",
-        "example": "# calculator.py\ndef add(a, b):\n    return a + b",
-        "narration": "A module can hold functions that other programs reuse. Return a value so the caller decides how it is displayed."
+        "heading": "Import the local library",
+        "point": "Keep calculator.py beside main.py. Write the import in main.py.",
+        "example": "# main.py\nimport calculator",
+        "narration": "Put the existing calculator module beside main dot P Y. Import calculator in main to use its functions."
       },
       {
-        "heading": "Import and call it",
-        "point": "Keep main.py in the same folder as calculator.py.",
-        "example": "# main.py\nimport calculator\nprint(calculator.add(10, 5))  # 15",
-        "narration": "Import the module, then call its add function with two numbers. The function returns fifteen to the caller."
+        "heading": "Call an operation",
+        "point": "Use module.function(arguments). The call returns a number.",
+        "example": "result = calculator.add(10, 5)\nprint(result)  # 15\nprint(calculator.subtract(10, 5))  # 5\nprint(calculator.multiply(10, 5))  # 50\nprint(calculator.divide(10, 5))  # 2.0",
+        "narration": "Use the module name, a dot, and the operation you want. Pass in two numbers, and print the returned value."
       },
       {
-        "heading": "Check normal and failure cases",
-        "point": "Try negative numbers. Decide how division should handle zero.",
-        "example": "assert calculator.add(-2, 5) == 3\n# Practice: add subtract(), multiply(), divide()",
-        "narration": "Add subtraction, multiplication and division. Test a few normal inputs and decide how to report a zero divisor."
+        "heading": "Run the program that imports it",
+        "point": "Open the project folder in a terminal and run main.py.",
+        "example": "python main.py\n\n# If the import fails:\n# Check that calculator.py is beside main.py.",
+        "narration": "Run Python main dot P Y from your project folder. If Python cannot find calculator, check its spelling and make sure both files are together."
       }
     ]
   },
@@ -226,26 +226,26 @@
   },
   {
     "id": "guessing-game-lesson-plan",
-    "title": "Guessing game lesson plan",
+    "title": "Guessing game process design",
     "source": "training_material/guessing_game_process_flow_6_lessons (1).pdf",
     "scenes": [
       {
-        "heading": "Map a complete round",
-        "point": "Start the game, choose a secret, take guesses, then show results.",
-        "example": "Start -> Choose secret -> Read guess\n      -> Give hint or finish -> Show results",
-        "narration": "Draw the normal player journey before writing code. A round starts by choosing a secret and ends by showing the result."
+        "heading": "Map the start and finish",
+        "point": "Describe the round in plain language before writing any code.",
+        "example": "Start -> Pick a secret -> Reset attempts\n      -> Start timer -> Ask for a guess",
+        "narration": "Start the process map by choosing a secret number, resetting attempts, and starting the timer. Then ask the player for a guess."
       },
       {
-        "heading": "Draw the repeating decision",
-        "point": "A wrong guess loops back. A correct answer finishes the round.",
-        "example": "if guess == secret:\n    finish_round()\nelif guess < secret:\n    print(\"Try higher\")\nelse:\n    print(\"Try lower\")",
-        "narration": "Compare the guess with the secret. A wrong guess gets a hint and returns to input. A correct guess stops the loop."
+        "heading": "Design the decisions and loop",
+        "point": "Validate first. Count each valid guess before comparing it.",
+        "example": "Invalid guess -> Explain -> Ask again\nValid guess   -> Count attempt -> Compare\nToo high/low  -> Give hint -> Ask again\nCorrect       -> Stop timer -> Show results",
+        "narration": "Draw a branch for invalid input and send it back to the prompt. Count each valid guess. A wrong guess loops back after a hint. A correct guess finishes the round."
       },
       {
-        "heading": "Add the other paths",
-        "point": "Plan invalid input, attempts, timing and a new round.",
-        "example": "Invalid guess -> Explain -> Read guess again\nCorrect guess -> Show time and attempts\nNew game      -> Reset round state",
-        "narration": "Walk through an invalid guess and a correct guess on paper. Then check what must reset when the player starts another round."
+        "heading": "Walk through the process",
+        "point": "Check the routes by hand with secret number 37.",
+        "example": "Input abc -> Invalid -> Attempts: 0\nGuess 50  -> Too high -> Attempts: 1\nGuess 25  -> Too low -> Attempts: 2\nGuess 37  -> Correct -> Attempts: 3",
+        "narration": "Walk through the map with thirty-seven as the secret. An invalid entry counts zero. The high and low guesses return to the prompt. The correct guess ends the round with three attempts."
       }
     ]
   },
@@ -296,6 +296,31 @@
         "point": "Add an Entry widget and show the value when you click.",
         "example": "name = entry.get()\nresult.config(text=f\"Hello, {name}!\")",
         "narration": "Add an entry widget, then use its get method inside the button function. Change the label to greet the person who typed a name."
+      }
+    ]
+  },
+  {
+    "id": "json-arrays",
+    "title": "Loop through JSON arrays",
+    "source": "training_material/json-arrays.html",
+    "scenes": [
+      {
+        "heading": "Load the JSON document",
+        "point": "The outer object becomes a Python dictionary.",
+        "example": "import json\n\nwith open(\"scores.json\", encoding=\"utf-8\") as file:\n    data = json.load(file)",
+        "narration": "Open the scores file and load it with JSON load. The object at the top of the file becomes a Python dictionary."
+      },
+      {
+        "heading": "Visit one player at a time",
+        "point": "The players array becomes a list of dictionaries.",
+        "example": "players = data[\"players\"]\n\nfor player in players:\n    attempts = len(player[\"guesses\"])\n    print(player[\"name\"], attempts)",
+        "narration": "After loading the file, get the players list from the outer dictionary. The loop visits one player record at a time. Len counts that player's guesses. The worksheet data prints Mia five, Leo two, and Ava three."
+      },
+      {
+        "heading": "Count guesses across the list",
+        "point": "Add each player's number of guesses to the running total.",
+        "example": "total = 0\nfor player in players:\n    total += len(player[\"guesses\"])\nprint(total)  # 10",
+        "narration": "Start the total at zero. Add the number of guesses for each record and print the total after the loop."
       }
     ]
   }

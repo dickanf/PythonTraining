@@ -1,0 +1,20 @@
+[
+  [
+    1,
+    11.7,
+    "Show the range above the input and use a button that names the action. Here, the player enters fifty.",
+    "Show the range above the input and use a button that names the action. Here, the player enters fifty."
+  ],
+  [
+    13,
+    23.7,
+    "If fifty is too low, say so and give the next step. Keep the attempt count where the player can see it.",
+    "If fifty is too low, say so and give the next step. Keep the attempt count where the player can see it."
+  ],
+  [
+    25,
+    35.7,
+    "Try letters as input. Explain how to fix the entry, and keep the attempt count at one.",
+    "Try letters as input. Explain how to fix the entry, and keep the attempt count at one."
+  ]
+]

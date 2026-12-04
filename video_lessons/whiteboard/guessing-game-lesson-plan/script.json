@@ -1,0 +1,13 @@
+[
+ [0.3, 5.1, "Alice guesses fifty. Too high.", "Alice guesses 50. Too high."],
+ [3.1, 5.1, "What happens next?", "What happens next?"],
+ [5.6, 8.6, "Alice opens the game and starts a round.", "Alice opens the game and starts a round."],
+ [8.6, 12.9, "The game picks a secret number and starts the timer.", "The game picks a secret number\nand starts the timer."],
+ [14.0, 17.2, "Fifty is too high.", "50 is too high."],
+ [17.2, 20.7, "Twenty-five is too low.", "25 is too low."],
+ [21.6, 28.7, "A hint sends Alice back to submit another guess.", "A hint sends Alice back\nto submit another guess."],
+ [30.1, 33.65, "Thirty-seven is correct.", "37 is correct."],
+ [33.75, 39.0, "The timer stops at eight point five two seconds, after three attempts.", "The timer stops at 8.52 seconds,\nafter 3 attempts."],
+ [40.25, 44.45, "Process design puts the activities in order.", "Process design puts the activities\nin order."],
+ [46.0, 51.0, "Which steps belong to Alice, and which belong to the game?", "Which steps belong to Alice,\nand which belong to the game?"]
+]

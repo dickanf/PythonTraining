@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:07.852
+Input gives you text. Strip removes
+outside spaces. If the name is empty after
+
+00:00:07.852 --> 00:00:10.663
+stripping, ask the player again.
+
+00:00:13.000 --> 00:00:19.144
+To read a whole number, use int. Catch
+value error when the text cannot be
+
+00:00:19.144 --> 00:00:21.220
+converted, and ask again.
+
+00:00:25.000 --> 00:00:31.391
+A number can convert correctly and still
+be invalid. Zero is below one guess.
+
+00:00:31.391 --> 00:00:34.296
+Accept a valid count such as three.

@@ -1,0 +1,28 @@
+{
+  "title": "How a score survives a restart",
+  "panels": [
+    [
+      "Load the existing scores",
+      [
+        "leaderboard.json",
+        "Sam   2 attempts",
+        "Lee   5 attempts"
+      ]
+    ],
+    [
+      "Add and rank one score",
+      [
+        "Ada   3 attempts",
+        "Sam 2   Ada 3   Lee 5"
+      ]
+    ],
+    [
+      "Save the updated list",
+      [
+        "json.dump(scores, file)",
+        "Close and reopen",
+        "Sam 2   Ada 3   Lee 5"
+      ]
+    ]
+  ]
+}

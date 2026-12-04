@@ -1,0 +1,30 @@
+{
+  "title": "Three kinds of Python errors",
+  "lessonUrl": "https://dickanf.github.io/PythonTraining/#reading-python-errors",
+  "panels": [
+    [
+      "Syntax error",
+      [
+        "if age > 0",
+        "SyntaxError: missing colon",
+        "Fix: if age > 0:"
+      ]
+    ],
+    [
+      "Runtime error",
+      [
+        "int(\"twelve\")",
+        "ValueError during execution",
+        "Fix: int(\"12\")"
+      ]
+    ],
+    [
+      "Logic error",
+      [
+        "Wanted: add 2 to 5",
+        "5 * 2 gives 10",
+        "Fix: 5 + 2 gives 7"
+      ]
+    ]
+  ]
+}

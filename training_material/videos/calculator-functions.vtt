@@ -1,16 +1,16 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:07.080
-A module can hold functions that other programs
-reuse. Return a value so the caller decides how it
-is displayed.
+00:00:00.000 --> 00:00:06.999
+Put the existing calculator module beside main dot
+P Y. Import calculator in main to use its
+functions.
 
-00:00:08.180 --> 00:00:14.633
-Import the module, then call its add function with
-two numbers. The function returns fifteen to the
-caller.
+00:00:08.099 --> 00:00:14.947
+Use the module name, a dot, and the operation you
+want. Pass in two numbers, and print the returned
+value.
 
-00:00:15.733 --> 00:00:23.278
-Add subtraction, multiplication and division. Test
-a few normal inputs and decide how to report a
-zero divisor.
+00:00:16.047 --> 00:00:25.089
+Run Python main dot P Y from your project folder.
+If Python cannot find calculator, check its
+spelling and make sure both files are together.

@@ -1,0 +1,20 @@
+[
+  [
+    1,
+    11.7,
+    "Create a label in the Tkinter window with the starting text Ready.",
+    "Create a label in the Tkinter window with the starting text Ready."
+  ],
+  [
+    13,
+    23.7,
+    "Connect the button to say hello. When the button is clicked, the function updates the existing label.",
+    "Connect the button to say hello. When the button is clicked, the function updates the existing label."
+  ],
+  [
+    25,
+    35.7,
+    "Start the event loop and click the button. The label changes from Ready to Hello.",
+    "Start the event loop and click the button. The label changes from Ready to Hello."
+  ]
+]

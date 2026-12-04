@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:07.405
+Open the saved leaderboard and load its
+entries. Sam took two guesses, and Lee
+
+00:00:07.405 --> 00:00:08.226
+took five.
+
+00:00:13.000 --> 00:00:19.777
+Add Ada with three attempts. Sort by
+attempts, using the name to break ties.
+
+00:00:25.000 --> 00:00:31.123
+Write the ranked list back to the file.
+When you reopen it, all three scores are
+
+00:00:31.123 --> 00:00:32.042
+still there.

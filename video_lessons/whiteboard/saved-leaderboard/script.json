@@ -1,0 +1,20 @@
+[
+  [
+    1,
+    11.7,
+    "Open the saved leaderboard and load its entries. Sam took two guesses, and Lee took five.",
+    "Open the saved leaderboard and load its entries. Sam took two guesses, and Lee took five."
+  ],
+  [
+    13,
+    23.7,
+    "Add Ada with three attempts. Sort by attempts, using the name to break ties.",
+    "Add Ada with three attempts. Sort by attempts, using the name to break ties."
+  ],
+  [
+    25,
+    35.7,
+    "Write the ranked list back to the file. When you reopen it, all three scores are still there.",
+    "Write the ranked list back to the file. When you reopen it, all three scores are still there."
+  ]
+]

@@ -1,0 +1,30 @@
+{
+  "title": "Use the calculator library",
+  "lessonUrl": "https://dickanf.github.io/PythonTraining/#calculator-library",
+  "panels": [
+    [
+      "Import the library",
+      [
+        "Same folder: calculator.py",
+        "Open main.py",
+        "import calculator"
+      ]
+    ],
+    [
+      "Call the functions",
+      [
+        "calculator.add(10, 5)",
+        "calculator.subtract(10, 5)",
+        "calculator.divide(10, 5)"
+      ]
+    ],
+    [
+      "Run the calling program",
+      [
+        "print(calculator.add(10, 5))",
+        "python main.py",
+        "Output: 15"
+      ]
+    ]
+  ]
+}

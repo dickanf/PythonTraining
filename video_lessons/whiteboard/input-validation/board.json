@@ -1,0 +1,30 @@
+{
+  "title": "Validate text and number input",
+  "lessonUrl": "https://dickanf.github.io/PythonTraining/training_material/input-validation.html",
+  "panels": [
+    [
+      "Clean the name",
+      [
+        "name = input(\"Name: \").strip()",
+        "\"  Ava Lee  \" becomes \"Ava Lee\"",
+        "Ask again if the name is empty"
+      ]
+    ],
+    [
+      "Convert the number",
+      [
+        "attempts = int(raw)",
+        "Catch ValueError",
+        "Ask again after an error"
+      ]
+    ],
+    [
+      "Check the game rule",
+      [
+        "Require at least 1 guess",
+        "0 fails the range check",
+        "Ava Lee: 3 guesses"
+      ]
+    ]
+  ]
+}

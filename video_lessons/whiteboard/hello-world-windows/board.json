@@ -1,0 +1,28 @@
+{
+  "title": "From Python file to output",
+  "panels": [
+    [
+      "Save the script",
+      [
+        "hello.py",
+        "print(\"Hello, Python!\")"
+      ]
+    ],
+    [
+      "Run it from its folder",
+      [
+        "dir",
+        "python hello.py",
+        "Hello, Python!"
+      ]
+    ],
+    [
+      "Change, save, and rerun",
+      [
+        "print(\"Hello, Ada!\")",
+        "python hello.py",
+        "Hello, Ada!"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Follow a button click in Tkinter",
+  "panels": [
+    [
+      "Give the label a starting value",
+      [
+        "result = tk.Label(root,",
+        "    text=\"Ready\")"
+      ]
+    ],
+    [
+      "Connect a callback",
+      [
+        "command=say_hello",
+        "result.config(text=\"Hello!\")"
+      ]
+    ],
+    [
+      "Start the event loop",
+      [
+        "root.mainloop()",
+        "Click Say hello",
+        "Ready  >  Hello!"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Advanced print and f-strings",
+  "lessonUrl": "https://dickanf.github.io/PythonTraining/training_material/advanced-print.html",
+  "panels": [
+    [
+      "Read the dictionary fields",
+      [
+        "name = score['name']",
+        "attempts = score['attempts']",
+        "f\"{name}: {attempts} guesses\""
+      ]
+    ],
+    [
+      "Control the output",
+      [
+        "print(name, attempts, sep=\" | \")",
+        "Ava | 2",
+        "sep goes between values"
+      ]
+    ],
+    [
+      "Format a leaderboard row",
+      [
+        "f\"{name:<10} {attempts:02d}\"",
+        "Ava        02",
+        "Left align and pad with zeros"
+      ]
+    ]
+  ]
+}

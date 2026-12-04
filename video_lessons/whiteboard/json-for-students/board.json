@@ -1,0 +1,27 @@
+{
+  "title": "Find a value inside JSON",
+  "panels": [
+    [
+      "Identify the object and list",
+      [
+        "\"player\": \"Ada\"",
+        "\"guesses\": [50, 25, 37]"
+      ]
+    ],
+    [
+      "Load and find the last guess",
+      [
+        "player = json.load(file)",
+        "player[\"guesses\"][-1]",
+        "37"
+      ]
+    ],
+    [
+      "Update and save",
+      [
+        "[50, 25, 37, 38]",
+        "json.dump(player, file)"
+      ]
+    ]
+  ]
+}

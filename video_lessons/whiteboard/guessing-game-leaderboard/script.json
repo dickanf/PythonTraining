@@ -1,0 +1,20 @@
+[
+  [
+    1,
+    11.7,
+    "Ada found the number in four attempts. Sam took two. Who should appear first?",
+    "Ada found the number in four attempts. Sam took two. Who should appear first?"
+  ],
+  [
+    13,
+    23.7,
+    "Tell Python to sort by attempts. With the fewest attempts first, Sam moves ahead of Ada.",
+    "Tell Python to sort by attempts. With the fewest attempts first, Sam moves ahead of Ada."
+  ],
+  [
+    25,
+    35.7,
+    "Now give each sorted row a rank, starting at one. Sam is first, and Ada is second.",
+    "Now give each sorted row a rank, starting at one. Sam is first, and Ada is second."
+  ]
+]

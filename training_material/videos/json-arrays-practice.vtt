@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.844
+How do you loop through the players array and
+count each player's guesses?
+
+00:00:08.000 --> 00:00:20.725
+After loading the file, get the players list
+from the outer dictionary. The loop visits one
+player record at a time. Len counts that
+player's guesses. The worksheet data prints Mia
+five, Leo two, and Ava three.
+
+00:00:21.208 --> 00:00:24.669
+Scan the code or open the lesson link to keep
+practicing.

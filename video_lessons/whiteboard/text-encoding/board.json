@@ -1,0 +1,29 @@
+{
+  "title": "Text encoding in Python",
+  "lessonUrl": "https://dickanf.github.io/PythonTraining/training_material/text-encoding.html",
+  "panels": [
+    [
+      "Text becomes bytes",
+      [
+        "\"Jos\\u00e9\".encode(\"utf-8\")",
+        "4a 6f 73 c3 a9"
+      ]
+    ],
+    [
+      "Why use UTF-8?",
+      [
+        "All Unicode characters",
+        "ASCII bytes stay the same",
+        "encoding=\"utf-8\""
+      ]
+    ],
+    [
+      "Check the file source",
+      [
+        "Older Windows CSV: cp1252",
+        "Some exports: UTF-16",
+        "UTF-8 with marker: utf-8-sig"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text encoding in Python | Python Programming 123</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.worksheet table { border-collapse: collapse; margin: 1rem 0; }
+.worksheet caption { font-weight: 700; text-align: left; margin-bottom: .35rem; }
+.worksheet th, .worksheet td { border: 1px solid var(--line); padding: .3rem .55rem; text-align: left; }
+.worksheet thead { background: #e2eee7; }
+.worksheet pre { overflow-x: auto; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../index.html">Python Programming 123</a><nav aria-label="Main"><a href="../index.html#materials">Materials</a><a href="../dry-run/index.html">Dry Run Lab</a></nav></div></header>
+<main class="wrap worksheet">
+<h1>Text encoding in Python</h1>
+<p>Compare ASCII and UTF-8 byte values, then save an accented name and see what happens when Python reads the file with the wrong encoding.</p>
+<ol>
+  <li><a href="#bytes"><strong>What encoding does</strong></a></li>
+  <li><a href="#ascii"><strong>ASCII code table</strong></a></li>
+  <li><a href="#utf8-bytes"><strong>How UTF-8 stores A and a Chinese character</strong></a></li>
+  <li><a href="#utf8"><strong>Why we usually use UTF-8</strong></a></li>
+  <li><a href="#other"><strong>Other encodings you may encounter</strong></a></li>
+</ol>
+
+<section id="bytes">
+<h2>What encoding does</h2>
+<p>A Python <code>str</code> holds Unicode text. Files store bytes. <strong>Encoding</strong> turns text into bytes, and <strong>decoding</strong> turns bytes back into text. The reader needs to know which encoding the writer used.</p>
+<pre><code>name = "Jos\u00e9"
+raw = name.encode("utf-8")
+print(raw.hex(" "))         # 4a 6f 73 c3 a9
+print(raw.decode("utf-8"))  # Jos&eacute;</code></pre>
+<p>The first three letters use one byte each. In UTF-8, this &eacute; uses two bytes, <code>c3 a9</code>.</p>
+</section>
+
+<section id="ascii">
+<h2>ASCII code table</h2>
+<p>ASCII assigns 128 codes, from decimal 0 to 127 (<code>00</code> to <code>7F</code> in hexadecimal). It includes letters, digits, punctuation, and control codes such as <code>LF</code> (line feed). For example, <code>0</code> is decimal 48, <code>A</code> is 65, and <code>a</code> is 97.</p>
+<details>
+<summary>Show all 128 ASCII codes</summary>
+<table>
+  <caption>ASCII values in decimal and hexadecimal</caption>
+  <thead><tr><th scope="col">Decimal</th><th scope="col">Hex</th><th scope="col">Character or control</th></tr></thead>
+  <tbody>
+    <tr><td>0</td><td><code>00</code></td><td><code>NUL</code></td></tr>
+    <tr><td>1</td><td><code>01</code></td><td><code>SOH</code></td></tr>
+    <tr><td>2</td><td><code>02</code></td><td><code>STX</code></td></tr>
+    <tr><td>3</td><td><code>03</code></td><td><code>ETX</code></td></tr>
+    <tr><td>4</td><td><code>04</code></td><td><code>EOT</code></td></tr>
+    <tr><td>5</td><td><code>05</code></td><td><code>ENQ</code></td></tr>
+    <tr><td>6</td><td><code>06</code></td><td><code>ACK</code></td></tr>
+    <tr><td>7</td><td><code>07</code></td><td><code>BEL</code></td></tr>
+    <tr><td>8</td><td><code>08</code></td><td><code>BS</code></td></tr>
+    <tr><td>9</td><td><code>09</code></td><td><code>HT</code></td></tr>
+    <tr><td>10</td><td><code>0A</code></td><td><code>LF</code></td></tr>
+    <tr><td>11</td><td><code>0B</code></td><td><code>VT</code></td></tr>
+    <tr><td>12</td><td><code>0C</code></td><td><code>FF</code></td></tr>
+    <tr><td>13</td><td><code>0D</code></td><td><code>CR</code></td></tr>
+    <tr><td>14</td><td><code>0E</code></td><td><code>SO</code></td></tr>
+    <tr><td>15</td><td><code>0F</code></td><td><code>SI</code></td></tr>
+    <tr><td>16</td><td><code>10</code></td><td><code>DLE</code></td></tr>
+    <tr><td>17</td><td><code>11</code></td><td><code>DC1</code></td></tr>
+    <tr><td>18</td><td><code>12</code></td><td><code>DC2</code></td></tr>
+    <tr><td>19</td><td><code>13</code></td><td><code>DC3</code></td></tr>
+    <tr><td>20</td><td><code>14</code></td><td><code>DC4</code></td></tr>
+    <tr><td>21</td><td><code>15</code></td><td><code>NAK</code></td></tr>
+    <tr><td>22</td><td><code>16</code></td><td><code>SYN</code></td></tr>
+    <tr><td>23</td><td><code>17</code></td><td><code>ETB</code></td></tr>
+    <tr><td>24</td><td><code>18</code></td><td><code>CAN</code></td></tr>
+    <tr><td>25</td><td><code>19</code></td><td><code>EM</code></td></tr>
+    <tr><td>26</td><td><code>1A</code></td><td><code>SUB</code></td></tr>
+    <tr><td>27</td><td><code>1B</code></td><td><code>ESC</code></td></tr>
+    <tr><td>28</td><td><code>1C</code></td><td><code>FS</code></td></tr>
+    <tr><td>29</td><td><code>1D</code></td><td><code>GS</code></td></tr>
+    <tr><td>30</td><td><code>1E</code></td><td><code>RS</code></td></tr>
+    <tr><td>31</td><td><code>1F</code></td><td><code>US</code></td></tr>
+    <tr><td>32</td><td><code>20</code></td><td><code>Space</code></td></tr>
+    <tr><td>33</td><td><code>21</code></td><td><code>!</code></td></tr>
+    <tr><td>34</td><td><code>22</code></td><td><code>&quot;</code></td></tr>
+    <tr><td>35</td><td><code>23</code></td><td><code>#</code></td></tr>
+    <tr><td>36</td><td><code>24</code></td><td><code>$</code></td></tr>
+    <tr><td>37</td><td><code>25</code></td><td><code>%</code></td></tr>
+    <tr><td>38</td><td><code>26</code></td><td><code>&amp;</code></td></tr>
+    <tr><td>39</td><td><code>27</code></td><td><code>&#x27;</code></td></tr>
+    <tr><td>40</td><td><code>28</code></td><td><code>(</code></td></tr>
+    <tr><td>41</td><td><code>29</code></td><td><code>)</code></td></tr>
+    <tr><td>42</td><td><code>2A</code></td><td><code>*</code></td></tr>
+    <tr><td>43</td><td><code>2B</code></td><td><code>+</code></td></tr>
+    <tr><td>44</td><td><code>2C</code></td><td><code>,</code></td></tr>
+    <tr><td>45</td><td><code>2D</code></td><td><code>-</code></td></tr>
+    <tr><td>46</td><td><code>2E</code></td><td><code>.</code></td></tr>
+    <tr><td>47</td><td><code>2F</code></td><td><code>/</code></td></tr>
+    <tr><td>48</td><td><code>30</code></td><td><code>0</code></td></tr>
+    <tr><td>49</td><td><code>31</code></td><td><code>1</code></td></tr>
+    <tr><td>50</td><td><code>32</code></td><td><code>2</code></td></tr>
+    <tr><td>51</td><td><code>33</code></td><td><code>3</code></td></tr>
+    <tr><td>52</td><td><code>34</code></td><td><code>4</code></td></tr>
+    <tr><td>53</td><td><code>35</code></td><td><code>5</code></td></tr>
+    <tr><td>54</td><td><code>36</code></td><td><code>6</code></td></tr>
+    <tr><td>55</td><td><code>37</code></td><td><code>7</code></td></tr>
+    <tr><td>56</td><td><code>38</code></td><td><code>8</code></td></tr>
+    <tr><td>57</td><td><code>39</code></td><td><code>9</code></td></tr>
+    <tr><td>58</td><td><code>3A</code></td><td><code>:</code></td></tr>
+    <tr><td>59</td><td><code>3B</code></td><td><code>;</code></td></tr>
+    <tr><td>60</td><td><code>3C</code></td><td><code>&lt;</code></td></tr>
+    <tr><td>61</td><td><code>3D</code></td><td><code>=</code></td></tr>
+    <tr><td>62</td><td><code>3E</code></td><td><code>&gt;</code></td></tr>
+    <tr><td>63</td><td><code>3F</code></td><td><code>?</code></td></tr>
+    <tr><td>64</td><td><code>40</code></td><td><code>@</code></td></tr>
+    <tr><td>65</td><td><code>41</code></td><td><code>A</code></td></tr>
+    <tr><td>66</td><td><code>42</code></td><td><code>B</code></td></tr>
+    <tr><td>67</td><td><code>43</code></td><td><code>C</code></td></tr>
+    <tr><td>68</td><td><code>44</code></td><td><code>D</code></td></tr>
+    <tr><td>69</td><td><code>45</code></td><td><code>E</code></td></tr>
+    <tr><td>70</td><td><code>46</code></td><td><code>F</code></td></tr>
+    <tr><td>71</td><td><code>47</code></td><td><code>G</code></td></tr>
+    <tr><td>72</td><td><code>48</code></td><td><code>H</code></td></tr>
+    <tr><td>73</td><td><code>49</code></td><td><code>I</code></td></tr>
+    <tr><td>74</td><td><code>4A</code></td><td><code>J</code></td></tr>
+    <tr><td>75</td><td><code>4B</code></td><td><code>K</code></td></tr>
+    <tr><td>76</td><td><code>4C</code></td><td><code>L</code></td></tr>
+    <tr><td>77</td><td><code>4D</code></td><td><code>M</code></td></tr>
+    <tr><td>78</td><td><code>4E</code></td><td><code>N</code></td></tr>
+    <tr><td>79</td><td><code>4F</code></td><td><code>O</code></td></tr>
+    <tr><td>80</td><td><code>50</code></td><td><code>P</code></td></tr>
+    <tr><td>81</td><td><code>51</code></td><td><code>Q</code></td></tr>
+    <tr><td>82</td><td><code>52</code></td><td><code>R</code></td></tr>
+    <tr><td>83</td><td><code>53</code></td><td><code>S</code></td></tr>
+    <tr><td>84</td><td><code>54</code></td><td><code>T</code></td></tr>
+    <tr><td>85</td><td><code>55</code></td><td><code>U</code></td></tr>
+    <tr><td>86</td><td><code>56</code></td><td><code>V</code></td></tr>
+    <tr><td>87</td><td><code>57</code></td><td><code>W</code></td></tr>
+    <tr><td>88</td><td><code>58</code></td><td><code>X</code></td></tr>
+    <tr><td>89</td><td><code>59</code></td><td><code>Y</code></td></tr>
+    <tr><td>90</td><td><code>5A</code></td><td><code>Z</code></td></tr>
+    <tr><td>91</td><td><code>5B</code></td><td><code>[</code></td></tr>
+    <tr><td>92</td><td><code>5C</code></td><td><code>\</code></td></tr>
+    <tr><td>93</td><td><code>5D</code></td><td><code>]</code></td></tr>
+    <tr><td>94</td><td><code>5E</code></td><td><code>^</code></td></tr>
+    <tr><td>95</td><td><code>5F</code></td><td><code>_</code></td></tr>
+    <tr><td>96</td><td><code>60</code></td><td><code>`</code></td></tr>
+    <tr><td>97</td><td><code>61</code></td><td><code>a</code></td></tr>
+    <tr><td>98</td><td><code>62</code></td><td><code>b</code></td></tr>
+    <tr><td>99</td><td><code>63</code></td><td><code>c</code></td></tr>
+    <tr><td>100</td><td><code>64</code></td><td><code>d</code></td></tr>
+    <tr><td>101</td><td><code>65</code></td><td><code>e</code></td></tr>
+    <tr><td>102</td><td><code>66</code></td><td><code>f</code></td></tr>
+    <tr><td>103</td><td><code>67</code></td><td><code>g</code></td></tr>
+    <tr><td>104</td><td><code>68</code></td><td><code>h</code></td></tr>
+    <tr><td>105</td><td><code>69</code></td><td><code>i</code></td></tr>
+    <tr><td>106</td><td><code>6A</code></td><td><code>j</code></td></tr>
+    <tr><td>107</td><td><code>6B</code></td><td><code>k</code></td></tr>
+    <tr><td>108</td><td><code>6C</code></td><td><code>l</code></td></tr>
+    <tr><td>109</td><td><code>6D</code></td><td><code>m</code></td></tr>
+    <tr><td>110</td><td><code>6E</code></td><td><code>n</code></td></tr>
+    <tr><td>111</td><td><code>6F</code></td><td><code>o</code></td></tr>
+    <tr><td>112</td><td><code>70</code></td><td><code>p</code></td></tr>
+    <tr><td>113</td><td><code>71</code></td><td><code>q</code></td></tr>
+    <tr><td>114</td><td><code>72</code></td><td><code>r</code></td></tr>
+    <tr><td>115</td><td><code>73</code></td><td><code>s</code></td></tr>
+    <tr><td>116</td><td><code>74</code></td><td><code>t</code></td></tr>
+    <tr><td>117</td><td><code>75</code></td><td><code>u</code></td></tr>
+    <tr><td>118</td><td><code>76</code></td><td><code>v</code></td></tr>
+    <tr><td>119</td><td><code>77</code></td><td><code>w</code></td></tr>
+    <tr><td>120</td><td><code>78</code></td><td><code>x</code></td></tr>
+    <tr><td>121</td><td><code>79</code></td><td><code>y</code></td></tr>
+    <tr><td>122</td><td><code>7A</code></td><td><code>z</code></td></tr>
+    <tr><td>123</td><td><code>7B</code></td><td><code>{</code></td></tr>
+    <tr><td>124</td><td><code>7C</code></td><td><code>|</code></td></tr>
+    <tr><td>125</td><td><code>7D</code></td><td><code>}</code></td></tr>
+    <tr><td>126</td><td><code>7E</code></td><td><code>~</code></td></tr>
+    <tr><td>127</td><td><code>7F</code></td><td><code>DEL</code></td></tr>
+  </tbody>
+</table>
+</details>
+</section>
+
+<section id="utf8-bytes">
+<h2>How UTF-8 stores A and a Chinese character</h2>
+<p>A Unicode <strong>code point</strong> is a number assigned to a character. UTF-8 specifies the bytes used to store that number. UTF-8 uses one to four bytes per code point.</p>
+<table>
+  <caption>UTF-8 bytes for two characters</caption>
+  <thead><tr><th scope="col">Character</th><th scope="col">Code point</th><th scope="col">UTF-8 bytes (hex)</th><th scope="col">Byte count</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>A</code></th><td><code>U+0041</code></td><td><code>41</code></td><td>1</td></tr>
+    <tr><th scope="row"><code lang="zh">&#x4E2D;</code></th><td><code>U+4E2D</code></td><td><code>E4 B8 AD</code></td><td>3</td></tr>
+  </tbody>
+</table>
+<p>ASCII-range code points fit in seven bits. UTF-8 stores those seven bits in a byte starting with <code>0</code>, which preserves the ASCII byte value. The code point for <span lang="zh">&#x4E2D;</span> falls in the three-byte range. UTF-8 puts its bits into one byte beginning with <code>1110</code> and two continuation bytes beginning with <code>10</code>.</p>
+<pre><code>A          0 1000001                       = 41
+U+4E2D     1110 0100   10 111000   10 101101 = E4 B8 AD</code></pre>
+<p>In the three-byte example, the payload bits are <code>0100 111000 101101</code>. Joined together, they give the binary value of <code>4E2D</code>. The byte prefixes let a decoder distinguish a leading byte from a continuation byte.</p>
+<pre><code>text = "A中"
+encoded = text.encode("utf-8")
+
+for character in text:
+    data = character.encode("utf-8")
+    print(f"U+{ord(character):04X}: {data.hex(' ').upper()} (byte count: {len(data)})")
+
+# U+0041: 41 (byte count: 1)
+# U+4E2D: E4 B8 AD (byte count: 3)
+assert len(text) == 2
+assert len(encoded) == 4
+assert encoded.decode("utf-8") == text</code></pre>
+<p>The Python string contains two code points. Its UTF-8 representation takes four bytes in a file. Some Chinese characters, such as <code>U+20000</code>, take four bytes on their own.</p>
+</section>
+
+<section id="utf8">
+<h2>Why we usually use UTF-8</h2>
+<p>UTF-8 can represent all Unicode characters, including accented names, different writing systems, and emoji. It uses the same byte values as ASCII for basic English letters, digits, and punctuation. It is widely used on the web and is the standard encoding for JSON exchanged between systems.</p>
+<p>Choose UTF-8 for new text files. Pass <code>encoding="utf-8"</code> explicitly so the code states the file format and behaves consistently across computers.</p>
+<pre><code>import json
+
+with open("player.json", "w", encoding="utf-8") as file:
+    json.dump({"name": "Jos\u00e9"}, file, ensure_ascii=False)
+
+with open("player.json", encoding="utf-8") as file:
+    player = json.load(file)
+
+assert player["name"] == "Jos\u00e9"</code></pre>
+<p><code>encoding</code> controls how the file stores text as bytes. <code>ensure_ascii=False</code> tells <code>json.dump()</code> to write the accented letter directly so it is readable in the file.</p>
+</section>
+
+<section id="other">
+<h2>Other encodings you may encounter</h2>
+<ul>
+  <li><strong>Windows-1252 (<code>cp1252</code>)</strong> occurs in some older Western European Windows text files and CSV exports.</li>
+  <li><strong>UTF-8 with a byte-order mark (<code>utf-8-sig</code>)</strong> occurs in some exports. This Python codec removes the optional opening marker when reading.</li>
+  <li><strong>UTF-16 (<code>utf-16</code>)</strong> occurs in some Windows tools and exports. Use the source's documented encoding. If it specifies UTF-16 LE or BE without a marker, use <code>utf-16-le</code> or <code>utf-16-be</code>.</li>
+  <li><strong>Latin-1 (<code>latin-1</code>)</strong> occurs in some older Western European data. It accepts every byte value, so decoding successfully does not prove that the text is correct.</li>
+</ul>
+<p>For an existing file, check the exporter settings or ask where the file came from. A wrong encoding can raise <code>UnicodeDecodeError</code> or quietly produce garbled text.</p>
+</section>
+
+<section>
+<h2>Try it</h2>
+<ol>
+  <li>Run the first example. Compare the byte length of <code>"Jose"</code> and <code>"Jos\u00e9"</code> encoded as UTF-8.</li>
+  <li>Decode <code>raw</code> with <code>"cp1252"</code>. Compare the output with the original name.</li>
+  <li>Encode <code>"Jos\u00e9"</code> with <code>"cp1252"</code> instead. Try decoding those bytes with <code>"utf-8"</code>.</li>
+</ol>
+<details>
+<summary>Show expected results</summary>
+<p>The UTF-8 lengths are 4 and 5 bytes. Reading the UTF-8 bytes as Windows-1252 produces <code>Jos&Atilde;&copy;</code>. Reading Windows-1252 bytes for this name as UTF-8 raises <code>UnicodeDecodeError</code>.</p>
+</details>
+<p>Apply the same file-opening pattern in the <a href="saved-guessing-game-leaderboard.html#json-file">JSON leaderboard class</a>.</p>
+</section>
+</main>
+</body>
+</html>

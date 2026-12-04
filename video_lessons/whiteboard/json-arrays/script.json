@@ -1,0 +1,20 @@
+[
+  [
+    1,
+    11.7,
+    "Load the JSON file into Python. The outer object is a dictionary. Use its players key to get the list.",
+    "Load the JSON file into Python. The outer object is a dictionary. Use its players key to get the list."
+  ],
+  [
+    13,
+    23.7,
+    "Loop over players. Each pass gives you one player record. Count its guesses with len, and print the name and count.",
+    "Loop over players. Each pass gives you one player record. Count its guesses with len, and print the name and count."
+  ],
+  [
+    25,
+    35.7,
+    "The loop follows the list order. Mia has five guesses, Leo has two, and Ava has three. Try the full exercise in the worksheet.",
+    "The loop follows the list order. Mia has five guesses, Leo has two, and Ava has three. Try the full exercise in the worksheet."
+  ]
+]

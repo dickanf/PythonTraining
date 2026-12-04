@@ -1,0 +1,29 @@
+{
+  "title": "Loop through JSON arrays",
+  "lessonUrl": "https://dickanf.github.io/PythonTraining/training_material/json-arrays.html",
+  "panels": [
+    [
+      "Find the players array",
+      [
+        "data = json.load(file)",
+        "players = data[\"players\"]"
+      ]
+    ],
+    [
+      "Visit each record",
+      [
+        "for player in players:",
+        "    attempts = len(player[\"guesses\"])",
+        "    print(player[\"name\"], attempts)"
+      ]
+    ],
+    [
+      "Read the results",
+      [
+        "Mia  5 guesses",
+        "Leo  2 guesses",
+        "Ava  3 guesses"
+      ]
+    ]
+  ]
+}

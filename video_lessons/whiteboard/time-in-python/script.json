@@ -1,0 +1,20 @@
+[
+  [
+    1,
+    11.7,
+    "Read the performance counter before the work starts. Store that reading as start.",
+    "Read the performance counter before the work starts. Store that reading as start."
+  ],
+  [
+    13,
+    23.7,
+    "Pause for half a second, then read the same counter again. That second reading is the end.",
+    "Pause for half a second, then read the same counter again. That second reading is the end."
+  ],
+  [
+    25,
+    35.7,
+    "Subtract start from end. The elapsed time is about half a second. It can be slightly longer.",
+    "Subtract start from end. The elapsed time is about half a second. It can be slightly longer."
+  ]
+]

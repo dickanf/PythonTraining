@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validate text and number input | Python Programming 123</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../index.html">Python Programming 123</a><nav aria-label="Main"><a href="../index.html#materials">Materials</a><a href="../dry-run/index.html">Dry Run Lab</a></nav></div></header>
+<main class="wrap worksheet">
+<h1>Validate text and number input</h1>
+<p>In this 25-minute class, prompt for a player name and guess count. Keep asking until the player enters a nonblank name and a positive whole number.</p>
+<ol>
+  <li><a href="#text"><strong>Clean and check text</strong></a> with <code>.strip()</code>.</li>
+  <li><a href="#number"><strong>Convert and check numbers</strong></a> with <code>int()</code>, <code>try</code>, and <code>except</code>.</li>
+  <li><a href="#retry"><strong>Retry invalid input</strong></a> with a loop and a specific error message.</li>
+  <li><a href="#float"><strong>Validate decimal input</strong></a> with <code>float()</code> and an inclusive range.</li>
+</ol>
+
+<section id="text">
+<h2>Clean and check text</h2>
+<p><code>input()</code> always returns a string. For a player name, use <code>.strip()</code> to remove whitespace at both ends, then check whether anything remains. Internal spaces stay in place, so <code>"  Ava Lee  "</code> becomes <code>"Ava Lee"</code>.</p>
+<pre><code>name = input("Player name: ").strip()
+if not name:
+    print("Enter a name.")</code></pre>
+<p>Choose checks that match the field. A name can include spaces, hyphens, and apostrophes. For a fixed menu choice, compare against the allowed values, for example <code>choice.strip().lower() in ("y", "n")</code>.</p>
+</section>
+
+<section id="number">
+<h2>Convert and check numbers</h2>
+<p>Typing <code>3</code> gives Python the string <code>"3"</code>. Use <code>int()</code> to turn it into the integer <code>3</code>. Text such as <code>two</code>, a blank line, and <code>2.5</code> all cause <code>ValueError</code>. An input such as <code>0</code> converts successfully, but it fails the game's rule that a finished round took at least one guess.</p>
+</section>
+
+<section id="retry">
+<h2>Retry invalid input</h2>
+<p><code>continue</code> restarts the loop after a conversion error. <code>break</code> leaves the loop once the value passes its checks.</p>
+<pre><code>while True:
+    name = input("Player name: ").strip()
+    if name:
+        break
+    print("Enter a name.")
+
+while True:
+    raw = input("How many guesses? ").strip()
+    try:
+        attempts = int(raw)
+    except ValueError:
+        print("Enter a whole number, such as 3.")
+        continue
+
+    if attempts &lt; 1:
+        print("Enter at least 1 guess.")
+        continue
+
+    break
+
+score = {"name": name, "attempts": attempts}
+print(f"{score['name']}: {score['attempts']} guesses")</code></pre>
+<p>The program creates the score only after both fields pass validation. An integer field accepts the syntax that <code>int()</code> supports, including an optional sign. The range check rejects negative guess counts.</p>
+</section>
+
+<section id="float">
+<h2>Validate decimal input with float()</h2>
+<p>Use <code>float()</code> for a measurement that allows a fractional part, such as the time taken to finish a round. Python accepts both <code>12.5</code> and <code>12</code> here, and also accepts scientific notation such as <code>1.25e1</code>. Use a decimal point. <code>12,5</code> raises <code>ValueError</code>.</p>
+<pre><code>while True:
+    raw = input("Time in seconds (0 to 120): ").strip()
+    try:
+        seconds = float(raw)
+    except ValueError:
+        print("Enter a number such as 12.5.")
+        continue
+
+    if not 0.0 &lt;= seconds &lt;= 120.0:
+        print("Enter a time from 0 to 120 seconds.")
+        continue
+
+    break
+
+print(f"Time recorded: {seconds:.2f} seconds")</code></pre>
+<p><code>float("nan")</code> and <code>float("inf")</code> convert successfully. The inclusive range check rejects both, along with negative times and values above 120. Both endpoints, <code>0</code> and <code>120</code>, are valid. <code>:.2f</code> displays two decimal places.</p>
+<p><strong>Try it.</strong> Enter <code>twelve</code>, <code>12,5</code>, <code>nan</code>, <code>inf</code>, and <code>121</code>. After those are rejected, enter <code>12.5</code> and expect <code>Time recorded: 12.50 seconds</code>.</p>
+</section>
+
+<section>
+<h2>Try it</h2>
+<ol>
+  <li>Enter only spaces for the name, then <code>  Ava Lee  </code>. Check that the program asks again and keeps the space between the names.</li>
+  <li>Enter <code>two</code>, <code>2.5</code>, <code>0</code>, and <code>-1</code>, then enter <code>3</code>. Expect <code>Ava Lee: 3 guesses</code> after the retries.</li>
+  <li>Change the program to validate a guessing-game entry from 1 to 100. Test 0, 1, 100, and 101.</li>
+</ol>
+<details>
+<summary>Show the range check for the last exercise</summary>
+<p>Place this after conversion and before <code>break</code>. Update the prompt to ask for a guess.</p>
+<pre><code>if not 1 &lt;= attempts &lt;= 100:
+    print("Enter a number from 1 to 100.")
+    continue</code></pre>
+</details>
+<p>Use the validated score in the <a href="saved-guessing-game-leaderboard.html">JSON leaderboard class</a>.</p>
+</section>
+</main>
+</body>
+</html>

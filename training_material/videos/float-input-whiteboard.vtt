@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:08.036
+Use float when a field accepts a decimal.
+Twelve point five converts. The word
+
+00:00:08.036 --> 00:00:10.381
+twelve raises value error.
+
+00:00:13.000 --> 00:00:18.988
+Check that the time is between zero and
+one hundred twenty seconds. This also
+
+00:00:18.988 --> 00:00:21.632
+rejects not a number and infinity.
+
+00:00:25.000 --> 00:00:31.500
+Ask again whenever conversion or the range
+check fails. Once the value passes both
+
+00:00:31.500 --> 00:00:33.323
+checks, leave the loop.

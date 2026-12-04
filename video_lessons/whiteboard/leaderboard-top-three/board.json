@@ -1,0 +1,28 @@
+{
+  "title": "Keep the top three",
+  "lessonUrl": "https://dickanf.github.io/PythonTraining/training_material/saved-guessing-game-leaderboard.html#top-three",
+  "panels": [
+    [
+      "Sort after adding Noah",
+      [
+        "Ava 2, Leo 2",
+        "Noah 3, Mia 5"
+      ]
+    ],
+    [
+      "Remove fourth and below",
+      [
+        "Top three: indexes 0, 1, 2",
+        "del scores[3:]",
+        "Mia drops off"
+      ]
+    ],
+    [
+      "Save the shorter list",
+      [
+        "json.dump(scores, file)",
+        "Ava, Leo, Noah"
+      ]
+    ]
+  ]
+}

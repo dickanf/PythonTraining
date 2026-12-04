@@ -1,0 +1,29 @@
+{
+  "title": "From folder to file and back",
+  "panels": [
+    [
+      "Create the folder",
+      [
+        "os.makedirs(\"practice\",",
+        "    exist_ok=True)",
+        "practice/notes.txt"
+      ]
+    ],
+    [
+      "Write and close the file",
+      [
+        "open(path, \"w\")",
+        "file.write(\"First note\")",
+        "with closes the file"
+      ]
+    ],
+    [
+      "Reopen it for reading",
+      [
+        "open(path, \"r\")",
+        "print(file.read())",
+        "First note"
+      ]
+    ]
+  ]
+}

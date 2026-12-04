@@ -1,0 +1,10 @@
+[
+ [0.6,4.9,"What will this Python loop print? Let's dry-run it.","What will this Python loop print?\nLet's dry-run it."],
+ [5.3,9.7,"The total starts at zero. We'll track it on the board.","The total starts at 0.\nWe'll track it on the board."],
+ [10.0,15.0,"The loop starts at one and stops before four.","The loop starts at 1 and stops before 4."],
+ [16.0,21.9,"First, add one to zero. The total is one, so Python prints one.","First, add 1 to 0.\nPython prints 1."],
+ [22.3,27.8,"Next, add two to the previous total. This time it prints three.","Next, add 2 to the previous total.\nThis time it prints 3."],
+ [28.0,32.9,"Finally, number is three. What will Python print this time?","Finally, number is 3.\nWhat will Python print this time?"],
+ [35.4,41.9,"Three plus three is six. The indented print line runs on every pass.","3 + 3 is 6. The indented print line\nruns on every pass."],
+ [43.0,49.7,"Your turn. Change the stop value from four to five, and trace the loop again.","Your turn. Change the stop value\nfrom 4 to 5 and trace the loop again."]
+]

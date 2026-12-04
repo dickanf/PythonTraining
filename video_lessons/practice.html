@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Python class practice</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #10251f; color: #f2faf5; font: 32px "Segoe UI", sans-serif; }
+main { padding: 54px 72px; height: 720px; border-top: 9px solid #c7f58b; }
+header { display: flex; justify-content: space-between; color: #c7f58b; font-weight: 700; font-size: 23px; }
+h1 { font-size: 57px; line-height: 1.06; margin: 34px 0 25px; }
+p { margin: 0; color: #d6e6de; line-height: 1.4; }
+pre { background: #081b15; border: 1px solid #527064; border-radius: 14px; padding: 29px; font: 27px/1.4 Consolas, monospace; }
+.prompt { font-size: 40px; max-width: 920px; margin-top: 66px; }
+.resource { display: grid; grid-template-columns: minmax(0, 1fr) 246px; align-items: center; gap: 44px; min-height: 420px; }
+.url { overflow-wrap: anywhere; font: 25px/1.42 Consolas, monospace; margin-top: 28px; }
+img { width: 246px; height: 246px; image-rendering: pixelated; background: white; }
+</style>
+<main>
+  <header><span>Python Programming 123</span><span id="stage"></span></header>
+  <section id="practice">
+    <h1 id="title"></h1>
+    <p id="question" class="prompt"></p>
+    <pre id="example"></pre>
+  </section>
+  <section id="resource" class="resource" hidden>
+    <div><h1>Open the full lesson</h1><p id="lesson"></p><p class="url" id="url"></p></div>
+    <img id="qr" alt="QR code for the full lesson">
+  </section>
+</main>
+<script type="module">
+const get = id => document.getElementById(id);
+const lessons = await (await fetch('./film.json')).json();
+window.render = async index => {
+  const lesson = lessons[Math.floor(index / 3)];
+  const scene = index % 3;
+  get('stage').textContent = ['Try it', 'Worked example', 'Lesson link'][scene];
+  get('practice').hidden = scene === 2;
+  get('resource').style.display = scene === 2 ? 'grid' : 'none';
+  get('title').textContent = lesson.title;
+  get('question').textContent = lesson.question;
+  get('question').hidden = scene !== 0;
+  get('example').textContent = lesson.example;
+  get('example').hidden = scene !== 1;
+  if (scene === 2) {
+    get('lesson').textContent = lesson.lesson;
+    get('url').textContent = lesson.url;
+    get('qr').src = lesson.id + '.png';
+    await get('qr').decode();
+  }
+};
+window.READY = true;
+</script>
+</html>

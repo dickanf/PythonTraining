@@ -1,16 +1,18 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.697
-Draw the normal player journey before writing
-code. A round starts by choosing a secret and ends
-by showing the result.
+00:00:00.000 --> 00:00:07.823
+Start the process map by choosing a secret number,
+resetting attempts, and starting the timer. Then
+ask the player for a guess.
 
-00:00:07.797 --> 00:00:14.771
-Compare the guess with the secret. A wrong guess
-gets a hint and returns to input. A correct guess
-stops the loop.
+00:00:08.923 --> 00:00:19.471
+Draw a branch for invalid input and send it back
+to the prompt. Count each valid guess. A wrong
+guess loops back after a hint. A correct guess
+finishes the round.
 
-00:00:15.871 --> 00:00:22.835
-Walk through an invalid guess and a correct guess
-on paper. Then check what must reset when the
-player starts another round.
+00:00:20.571 --> 00:00:31.189
+Walk through the map with thirty-seven as the
+secret. An invalid entry counts zero. The high and
+low guesses return to the prompt. The correct
+guess ends the round with three attempts.

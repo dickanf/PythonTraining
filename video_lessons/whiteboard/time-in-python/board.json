@@ -1,0 +1,26 @@
+{
+  "title": "Measure the time between two readings",
+  "panels": [
+    [
+      "Read the start",
+      [
+        "start = time.perf_counter()",
+        "Start"
+      ]
+    ],
+    [
+      "Wait, then read again",
+      [
+        "time.sleep(0.5)",
+        "end = time.perf_counter()"
+      ]
+    ],
+    [
+      "Subtract the readings",
+      [
+        "elapsed = end - start",
+        "About 0.5 seconds"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:06.810
+Read the name and attempts from the score
+dictionary. In an F string, the braces
+
+00:00:06.810 --> 00:00:09.569
+insert those values into your message.
+
+00:00:13.000 --> 00:00:19.752
+Print can take several values. Sep puts
+text between them. Here a vertical bar
+
+00:00:19.752 --> 00:00:22.955
+separates Ava from her attempt count.
+
+00:00:25.000 --> 00:00:31.298
+For aligned rows, give the name ten spaces
+of width and pad the attempt count to two
+
+00:00:31.298 --> 00:00:34.971
+digits. See the worksheet for every print
+option.

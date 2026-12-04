@@ -1,0 +1,28 @@
+{
+  "title": "Why Sam ranks first",
+  "panels": [
+    [
+      "Compare the attempts",
+      [
+        "Ada   4 attempts",
+        "Sam   2 attempts"
+      ]
+    ],
+    [
+      "Sort by attempts",
+      [
+        "key = itemgetter(\"attempts\")",
+        "Sam   2 attempts",
+        "Ada   4 attempts"
+      ]
+    ],
+    [
+      "Number the sorted rows",
+      [
+        "enumerate(ranked, start=1)",
+        "1   Sam   2",
+        "2   Ada   4"
+      ]
+    ]
+  ]
+}

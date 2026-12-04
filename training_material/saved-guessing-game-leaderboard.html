@@ -3,59 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Save and Update the Guessing Game Leaderboard | Python Programming 123</title>
+<title>Guessing game leaderboard with JSON | Python Programming 123</title>
 <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="../">Python Programming 123</a><nav aria-label="Main"><a href="../#materials">Materials</a><a href="../dry-run/">Dry Run Lab</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="../index.html">Python Programming 123</a><nav aria-label="Main"><a href="../index.html#materials">Materials</a><a href="../dry-run/index.html">Dry Run Lab</a></nav></div></header>
 <main class="wrap worksheet">
-<h1>Save and update the guessing game leaderboard</h1>
-<p>Use the JSON file-reading skills you already know to carry scores from one game to the next.</p>
-<section>
-<h2>Start with saved scores</h2>
-<p>Save this starter data as <code>leaderboard.json</code>. Run your Python script from the same folder.</p>
+<h1>Guessing game leaderboard with JSON</h1>
+<p>Add a new guessing-game result, rank it alongside saved scores, and open the file again to check that the update persisted.</p>
+<ol>
+  <li><a href="#json-file"><strong>Read and write JSON</strong></a> with <code>json.load()</code> and <code>json.dump()</code>.</li>
+  <li><a href="#loop-records"><strong>Loop through the JSON array</strong></a> to display each player record.</li>
+  <li><a href="#sort-results"><strong>Sort after adding a new record</strong></a> so the latest result lands in the right place.</li>
+  <li><a href="#top-three"><strong>Keep only the top three results</strong></a> by removing lower-ranked entries before saving.</li>
+</ol>
+<section id="json-file">
+<h2>Read and write JSON</h2>
+<p>Save this starter data as <code>leaderboard.json</code>. Run your script from the folder containing that file.</p>
 <pre><code>[
     {"name": "Mia", "attempts": 5},
     {"name": "Leo", "attempts": 2},
     {"name": "Ava", "attempts": 2}
 ]</code></pre>
+<p><code>json.load()</code> turns the JSON array into a Python list and each JSON object into a dictionary. After updating the list, open the file in write mode and use <code>json.dump()</code> to save the new contents.</p>
+</section>
+<section id="loop-records">
+<h2>Loop through the JSON array</h2>
+<p><code>for score in scores</code> visits one dictionary at a time. Read its fields with <code>score["name"]</code> and <code>score["attempts"]</code>. Use <code>enumerate(scores, start=1)</code> to display positions starting at 1. An empty array produces zero loop iterations.</p>
+</section>
+<section id="sort-results">
+<h2>Sort after adding a new record</h2>
+<p>Append the new record, then sort the whole list. <code>itemgetter("attempts", "name")</code> puts the fewest attempts first and uses the name to break ties. Noah belongs between Leo and Mia if he took three guesses, even though you added his record last.</p>
 </section>
 <section>
-<h2>Load, sort, add, and save</h2>
-<p><code>json.load()</code> turns the file into a Python list of dictionaries. <code>itemgetter("attempts", "name")</code> makes Python rank by fewest attempts first and compare names alphabetically when attempt counts match. <code>scores.sort()</code> updates the list in place.</p>
+<h2 id="top-three">Keep only the top three results</h2>
+<p>Once the scores are sorted, the top three are at indexes 0, 1, and 2. Use <code>del scores[3:]</code> to remove the fourth entry and everything after it. If there are three or fewer entries, the list stays as it is.</p>
+<p>Run this step before <code>json.dump()</code> so the file stores only the top three. A new result ranked fourth or lower is removed along with any other entries outside the top three.</p>
+</section>
+<section>
+<h2>Put the four skills together</h2>
 <pre><code>import json
 from operator import itemgetter
 
-def show_leaderboard(scores):
+filename = "leaderboard.json"
+
+with open(filename, encoding="utf-8") as file:
+    scores = json.load(file)
+
+print("Saved results")
+for score in scores:
+    print(f"{score['name']}: {score['attempts']} guesses")
+
+name = input("Player name: ").strip()
+attempts_text = input("How many guesses? ").strip()
+
+if not name or not attempts_text.isdecimal() or int(attempts_text) &lt; 1:
+    print("Enter a player name and a positive whole number.")
+else:
+    scores.append({"name": name, "attempts": int(attempts_text)})
     scores.sort(key=itemgetter("attempts", "name"))
+    del scores[3:]
+
+    print("Updated leaderboard")
     for position, score in enumerate(scores, start=1):
         print(f"{position}. {score['name']}: {score['attempts']} guesses")
 
-with open("leaderboard.json", encoding="utf-8") as file:
-    scores = json.load(file)
-
-print("Saved leaderboard")
-show_leaderboard(scores)
-
-player_name = input("Player name (Enter to view only): ").strip()
-if player_name:
-    attempts = int(input("How many guesses did the player take? "))
-    scores.append({"name": player_name, "attempts": attempts})
-
-    print("Updated leaderboard")
-    show_leaderboard(scores)
-
-    with open("leaderboard.json", "w", encoding="utf-8") as file:
+    with open(filename, "w", encoding="utf-8") as file:
         json.dump(scores, file, indent=4)</code></pre>
-<p>Enter a positive whole number for attempts. The program appends one result for each completed round, sorts the full list again, then saves that sorted list back to the file.</p>
 </section>
 <section>
-<h2>Check the results</h2>
+<h2>Check your work</h2>
 <ol>
-<li>Run the script and add Noah with 3 guesses. Check that Noah appears between Leo and Mia.</li>
-<li>Restart the script and add Ben with 2 guesses. Check that Ava, Ben, and Leo appear in that order.</li>
-<li>Restart again and press Enter at the name prompt. Check that the saved leaderboard shows Ava, Ben, Leo, Noah, and Mia.</li>
-<li>In your guessing game, use the player name and attempt count from the finished round in place of the two input prompts. Append, sort, and save after each win.</li>
+  <li>Add Noah with 3 guesses. Expect Ava, Leo, and Noah. Mia drops to fourth and is removed.</li>
+  <li>Run the script again. Check that the saved results include Noah. Add Ben with 2 guesses and check that Ava, Ben, and Leo are saved in that order. Noah drops off the leaderboard.</li>
+  <li>Add Zoe with 9 guesses. Check that the saved top three stay the same.</li>
+  <li>Try entering 0 or <code>two</code> for the number of guesses. Check that the file keeps its previous records.</li>
+  <li>With a fresh copy of the data file containing just <code>[]</code>, add one result and check that it ranks first.</li>
 </ol>
 </section>
 </main>

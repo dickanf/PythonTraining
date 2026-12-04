@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:07.488
+Add Noah with three guesses and sort by
+fewest guesses. Ava and Leo stay ahead of
+
+00:00:07.488 --> 00:00:09.731
+Noah, and Mia is now fourth.
+
+00:00:13.000 --> 00:00:20.040
+The first three indexes are zero, one, and
+two. Delete the slice from index three
+
+00:00:20.040 --> 00:00:23.343
+onward. Mia drops off the leaderboard.
+
+00:00:25.000 --> 00:00:31.994
+Save the shortened list to JSON. Reopen it
+and check that only Ava, Leo, and Noah
+
+00:00:31.994 --> 00:00:32.599
+remain.

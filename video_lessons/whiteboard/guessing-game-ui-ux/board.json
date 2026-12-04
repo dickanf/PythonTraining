@@ -1,0 +1,29 @@
+{
+  "title": "Make the next guess obvious",
+  "panels": [
+    [
+      "Show what to enter",
+      [
+        "Guess from 1 to 100",
+        "Your guess: 50",
+        "Check guess"
+      ]
+    ],
+    [
+      "Give a useful hint",
+      [
+        "Too low",
+        "Try a higher number",
+        "Attempts: 1"
+      ]
+    ],
+    [
+      "Test an invalid entry",
+      [
+        "Your guess: abc",
+        "Enter a number from 1 to 100",
+        "Attempts: 1"
+      ]
+    ]
+  ]
+}

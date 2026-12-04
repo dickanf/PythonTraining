@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:08.509
+Put the existing calculator file next to
+main dot P Y. In main, import calculator.
+
+00:00:08.509 --> 00:00:11.531
+Python can then find the library.
+
+00:00:13.000 --> 00:00:19.126
+Use the module name, a dot, and the
+function name. Pass two numbers to add,
+
+00:00:19.126 --> 00:00:23.619
+subtract, or divide, and the function
+returns a result.
+
+00:00:25.000 --> 00:00:31.874
+Print the returned value to display it.
+Run main dot P Y from the terminal. This
+
+00:00:31.874 --> 00:00:34.538
+addition call displays fifteen.

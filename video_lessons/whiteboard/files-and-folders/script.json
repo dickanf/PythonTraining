@@ -1,0 +1,20 @@
+[
+  [
+    1,
+    11.7,
+    "Create the practice folder if needed, then build the path to notes dot text inside it.",
+    "Create the practice folder if needed, then build the path to notes dot text inside it."
+  ],
+  [
+    13,
+    23.7,
+    "Open the path in write mode inside a with block, then write the note. Leaving the block closes the file.",
+    "Open the path in write mode inside a with block, then write the note. Leaving the block closes the file."
+  ],
+  [
+    25,
+    35.7,
+    "Open the same path in read mode. Reading the file recovers the words you saved.",
+    "Open the same path in read mode. Reading the file recovers the words you saved."
+  ]
+]

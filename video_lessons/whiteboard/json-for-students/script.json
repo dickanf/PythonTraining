@@ -1,0 +1,20 @@
+[
+  [
+    1,
+    11.7,
+    "The JSON object has named fields. The guesses field contains a list of three numbers.",
+    "The JSON object has named fields. The guesses field contains a list of three numbers."
+  ],
+  [
+    13,
+    23.7,
+    "Load the file into Python. Pick the guesses list by its key, then use index minus one to read the last item.",
+    "Load the file into Python. Pick the guesses list by its key, then use index minus one to read the last item."
+  ],
+  [
+    25,
+    35.7,
+    "Append thirty-eight to the list in memory. Write the updated object back to JSON to keep the change.",
+    "Append thirty-eight to the list in memory. Write the updated object back to JSON to keep the change."
+  ]
+]

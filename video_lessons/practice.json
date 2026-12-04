@@ -1,0 +1,80 @@
+{
+  "saved-leaderboard": {
+    "title": "Recover a missing score file",
+    "question": "What should the game show on its first run?",
+    "example": "try:\n    scores = json.loads(Path('scores.json').read_text())\nexcept FileNotFoundError:\n    scores = []",
+    "explanation": "Catch File Not Found Error and start with an empty list. Keep malformed JSON visible so you can diagnose the file."
+  },
+  "guessing-game-leaderboard": {
+    "title": "Rank tied scores",
+    "question": "Mia and Ada both took three attempts. Who ranks first?",
+    "example": "scores = [{'name': 'Mia', 'attempts': 3},\n          {'name': 'Ada', 'attempts': 3}]\nranked = sorted(scores, key=itemgetter('attempts', 'name'))\nprint(ranked[0]['name'])  # Ada",
+    "explanation": "The attempt counts tie, so the second sort key decides. Ada comes first alphabetically."
+  },
+  "first-dry-runs": {
+    "title": "Trace an accumulator",
+    "question": "What will total be after the loop?",
+    "example": "total = 0\nfor number in [2, 4, 6]:\n    total += number\nprint(total)  # 12",
+    "explanation": "Start at zero. The running total goes to two, then six, then twelve. The print call is outside the loop, so it runs once."
+  },
+  "hello-world-windows": {
+    "title": "Run a script from a folder with spaces",
+    "question": "How do you run the script without moving it?",
+    "example": "PS> cd \"C:\\Python Lessons\"\nPS> py hello.py\nHello, Python!",
+    "explanation": "In PowerShell, put quotes around the folder path. Then use the Python launcher to run hello dot P Y from that folder."
+  },
+  "reading-python-errors": {
+    "title": "Fix a number read as text",
+    "question": "Why does this calculation raise TypeError?",
+    "example": "age = '12'\n# print(age + 1)  # TypeError\nage = int(age)\nprint(age + 1)  # 13",
+    "explanation": "The quotes make twelve a string. Convert the string to an integer before adding one."
+  },
+  "calculator-functions": {
+    "title": "Handle division by zero",
+    "question": "What happens when someone calls divide with zero?",
+    "example": "def divide(a, b):\n    if b == 0:\n        raise ValueError('Choose a nonzero divisor')\n    return a / b",
+    "explanation": "Check the divisor at the start of the function. Raise a clear error for zero, and return the quotient for valid input."
+  },
+  "time-in-python": {
+    "title": "Measure elapsed time",
+    "question": "Which clock should you use to time a block of code?",
+    "example": "from time import perf_counter, sleep\nstart = perf_counter()\nsleep(0.2)\nelapsed = perf_counter() - start\nprint(f'{elapsed:.2f} seconds')",
+    "explanation": "Take two readings from perf counter and subtract the first from the second. The result is elapsed time in seconds."
+  },
+  "files-and-folders": {
+    "title": "Create the same folder twice",
+    "question": "What happens when the output folder already exists?",
+    "example": "import os\nfolder = os.path.join('output', 'scores')\nos.makedirs(folder, exist_ok=True)",
+    "explanation": "Join the path components, then use make dirs to create the nested folder. Exist okay lets the same line run again if the directory already exists."
+  },
+  "json-for-students": {
+    "title": "Round-trip a player record",
+    "question": "Does converting a dictionary to JSON change the score?",
+    "example": "import json\ntext = json.dumps({'player': 'Ada', 'attempts': 3})\nrecord = json.loads(text)\nprint(record['attempts'] + 1)  # 4",
+    "explanation": "Dumps turns the dictionary into JSON text. Loads reconstructs it, and the attempts value is still an integer."
+  },
+  "guessing-game-lesson-plan": {
+    "title": "Count valid guesses",
+    "question": "Should an invalid entry count as an attempt?",
+    "example": "raw = input('Guess from 1 to 100: ')\nif raw.isdecimal() and 1 <= int(raw) <= 100:\n    attempts += 1\n    guess = int(raw)",
+    "explanation": "Validate the input before increasing the counter. This version counts only decimal guesses from one to one hundred."
+  },
+  "guessing-game-ui-ux": {
+    "title": "Write feedback that helps",
+    "question": "What should the game say after a low guess?",
+    "example": "Guess: 24\nFeedback: Too low. Try a number above 24.\nNext step: Keep focus in the guess field.",
+    "explanation": "Tell the player which direction to try next. Keep focus in the entry field so they can type another guess immediately."
+  },
+  "tkinter-teaching-handbook": {
+    "title": "Wire a Tkinter button",
+    "question": "When should the click handler run?",
+    "example": "def on_guess():\n    status.config(text='Guess submitted')\n\nbutton = tk.Button(root, text='Guess', command=on_guess)\nbutton.pack()",
+    "explanation": "Pass the handler name without parentheses. Tkinter calls it when the button is clicked, and the handler updates the status label."
+  },
+  "json-arrays": {
+    "title": "Count guesses for each player",
+    "question": "How do you loop through the players array and count each player's guesses?",
+    "example": "players = data[\"players\"]\n\nfor player in players:\n    attempts = len(player[\"guesses\"])\n    print(player[\"name\"], attempts)",
+    "explanation": "After loading the file, get the players list from the outer dictionary. The loop visits one player record at a time. Len counts that player's guesses. The worksheet data prints Mia five, Leo two, and Ava three."
+  }
+}

@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:08.243
+Ada found the number in four attempts. Sam
+took two. Who should appear first?
+
+00:00:13.000 --> 00:00:20.314
+Tell Python to sort by attempts. With the
+fewest attempts first, Sam moves ahead of
+
+00:00:20.314 --> 00:00:20.667
+Ada.
+
+00:00:25.000 --> 00:00:32.371
+Now give each sorted row a rank, starting
+at one. Sam is first, and Ada is second.

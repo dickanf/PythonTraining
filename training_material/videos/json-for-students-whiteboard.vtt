@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:07.486
+The JSON object has named fields. The
+guesses field contains a list of three
+
+00:00:07.486 --> 00:00:08.168
+numbers.
+
+00:00:13.000 --> 00:00:19.042
+Load the file into Python. Pick the
+guesses list by its key, then use index
+
+00:00:19.042 --> 00:00:21.619
+minus one to read the last item.
+
+00:00:25.000 --> 00:00:31.168
+Append thirty-eight to the list in memory.
+Write the updated object back to JSON to
+
+00:00:31.168 --> 00:00:32.357
+keep the change.

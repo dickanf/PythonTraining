@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:07.526
+Save a file called hello dot pie. The
+print line tells Python what to display.
+
+00:00:13.000 --> 00:00:19.585
+In the terminal, open the folder that
+contains the file. Type dir to check, then
+
+00:00:19.585 --> 00:00:21.642
+run python hello dot pie.
+
+00:00:25.000 --> 00:00:31.378
+Change the message and save the file. Run
+the same command again to see the new
+
+00:00:31.378 --> 00:00:31.944
+output.
