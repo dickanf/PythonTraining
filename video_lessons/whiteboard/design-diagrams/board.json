@@ -1,0 +1,39 @@
+{
+  "title": "Three levels of design diagrams",
+  "lessonUrl": "https://dickanf.github.io/PythonTraining/training_material/design-diagrams.html",
+  "panels": [
+    [
+      "1. Process design",
+      [
+        "Scope: one round",
+        "Set up, play, show result",
+        "What are the major stages?"
+      ]
+    ],
+    [
+      "2. Action design",
+      [
+        "Scope: submit one guess",
+        "Inputs, rules, outputs",
+        "What must this action do?"
+      ]
+    ],
+    [
+      "3. Flowchart design",
+      [
+        "Invalid or wrong: ask again",
+        "Correct: show result and end",
+        "Which path happens next?"
+      ]
+    ]
+  ],
+  "mindMap": {
+    "heading": "Start with a mind map",
+    "center": "Guessing game",
+    "branches": [
+      "Setup",
+      "Play",
+      "Result"
+    ]
+  }
+}

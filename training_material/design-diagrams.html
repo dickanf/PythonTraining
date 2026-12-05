@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three levels of design diagrams | Python Programming 123</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.diagram-box { margin: 1rem 0; background: #e2eee7; border: 1px solid var(--line); border-radius: .5rem; padding: 1rem; }
+.diagram-box ol, .diagram-box ul { margin-block: .4rem; }
+.flowchart { display: block; width: min(100%, 42rem); height: auto; font: 16px system-ui, sans-serif; }
+.flowchart .node { fill: #e2eee7; stroke: #064b3c; stroke-width: 1.5; }
+.flowchart .decision { fill: #fff1ca; }
+.flowchart .arrow { fill: none; stroke: #064b3c; stroke-width: 1.6; marker-end: url(#arrowhead); }
+.flowchart text { fill: #172c27; text-anchor: middle; dominant-baseline: middle; }
+.diagram-root { display: table; margin: 0 auto; padding: .45rem .8rem; background: var(--green); color: white; border-radius: .35rem; text-align: center; }
+.diagram-box .diagram-branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; position: relative; }
+.diagram-branches::before { content: ""; position: absolute; top: 1rem; left: 16.667%; right: 16.667%; border-top: 1px solid var(--green); }
+.diagram-branches::after { content: ""; position: absolute; top: 0; left: 50%; height: 1rem; border-left: 1px solid var(--green); }
+.diagram-branches > li { position: relative; margin: 2rem .25rem 0; padding: .45rem; text-align: center; background: white; border: 1px solid var(--line); border-radius: .35rem; overflow-wrap: anywhere; }
+.diagram-branches > li::before { content: ""; position: absolute; bottom: 100%; left: 50%; height: 1rem; border-left: 1px solid var(--green); }
+.diagram-box .diagram-stages { list-style: none; padding: 0; margin: 0; }
+.diagram-stages li { position: relative; max-width: 22rem; margin: 0 auto; padding: .45rem .7rem; text-align: center; background: white; border: 1px solid var(--line); border-radius: .35rem; }
+.diagram-stages li + li { margin-top: 1.5rem; }
+.diagram-stages li + li::before { content: "↓"; position: absolute; top: -1.52rem; left: 0; right: 0; color: var(--green); font-weight: 700; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../index.html">Python Programming 123</a><nav aria-label="Main"><a href="../index.html#materials">Materials</a><a href="../dry-run/index.html">Dry Run Lab</a></nav></div></header>
+<main class="wrap worksheet">
+<h1>Three levels of design diagrams</h1>
+<p>Design one guessing-game round from three views. First map the whole round, then describe one action, then trace the decisions and loops.</p>
+<ol>
+  <li><a href="#process"><strong>Process design</strong></a> asks what major stages happen.</li>
+  <li><a href="#action"><strong>Action design</strong></a> asks what one action needs to do.</li>
+  <li><a href="#flowchart"><strong>Flowchart design</strong></a> asks what happens next on each path.</li>
+</ol>
+
+<section id="mind-map">
+<h2>Mind map the game before putting it in order</h2>
+<p>Start with the game in the center. Add related ideas as branches. The branches group ideas, and the process diagram below puts the major stages in order.</p>
+<figure class="diagram-box">
+  <figcaption class="diagram-root">Guessing game</figcaption>
+  <ul class="diagram-branches">
+    <li><strong>Setup</strong><br>Secret number<br>Starting count</li>
+    <li><strong>Play</strong><br>Player guesses<br>Higher or lower hints</li>
+    <li><strong>Result</strong><br>Correct guess<br>Total attempts</li>
+  </ul>
+</figure>
+</section>
+
+<section id="process">
+<h2>1. Process design diagram</h2>
+<p>Set the objective and boundaries first. Here the objective is to finish one guessing-game round. Start when the round starts and end when the player sees the result. List the major stages in order.</p>
+<div class="diagram-box">
+  <ol class="diagram-stages">
+    <li><strong>Set up the round.</strong> Pick a secret from 1 to 100 and reset the attempt count.</li>
+    <li><strong>Play the round.</strong> The player submits guesses and receives feedback until correct.</li>
+    <li><strong>Show the result.</strong> Display the number of attempts.</li>
+  </ol>
+</div>
+<p>On paper, draw one box per stage and connect them with arrows. At this level, “Play the round” can stay in one box.</p>
+</section>
+
+<section id="action">
+<h2>2. Action design diagram</h2>
+<p>Zoom into the <strong>submit a guess</strong> action inside “Play the round.” Put the action at the top of the diagram and group its details underneath.</p>
+<figure class="diagram-box">
+  <figcaption class="diagram-root">Submit a guess</figcaption>
+  <ul class="diagram-branches">
+    <li><strong>Inputs</strong><br>Entry, secret, count</li>
+    <li><strong>Rules</strong><br>Validate, count, compare</li>
+    <li><strong>Outputs</strong><br>Error, hint, or final count</li>
+  </ul>
+</figure>
+<div class="diagram-box">
+  <ul>
+    <li><strong>Trigger.</strong> The player submits an entry during an active round.</li>
+    <li><strong>Inputs.</strong> The entry text, the secret number, and the current attempt count.</li>
+    <li><strong>Rules and operations.</strong> Convert the entry to a whole number and check that it is from 1 to 100. Count each valid guess, then compare it with the secret.</li>
+    <li><strong>Outputs.</strong>
+      <ul>
+        <li>Invalid input produces an error message and leaves the attempt count unchanged.</li>
+        <li>A valid wrong guess produces a higher or lower hint and the updated attempt count.</li>
+        <li>A correct guess produces the final attempt count and finishes the round.</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+<p>The three outputs are alternatives. A single submission follows one of them.</p>
+</section>
+
+<section id="flowchart">
+<h2>3. Flowchart design</h2>
+<p>Turn the rules into paths you can follow. Use an oval for start or end, a rectangle for an operation, a diamond for a decision, and a parallelogram for input or output. Label both branches of each decision. The two return arrows tell the game when to ask again.</p>
+<svg class="flowchart" viewBox="0 0 560 580" role="img" aria-labelledby="flow-title flow-description">
+  <title id="flow-title">Flowchart for submitting a guess</title>
+  <desc id="flow-description">Read an entry. If it is invalid, explain the error and ask again. Otherwise count it. If wrong, show a higher or lower hint and ask again. If correct, display the final count and end.</desc>
+  <defs><marker id="arrowhead" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#064b3c"/></marker></defs>
+  <ellipse class="node" cx="155" cy="34" rx="91" ry="23"/><text x="155" y="34">Start</text>
+  <path class="arrow" d="M155 57V78"/>
+  <path class="node" d="M72 78H252L238 122H58Z"/><text x="155" y="100">Read entry</text>
+  <path class="arrow" d="M155 122V143"/>
+  <path class="node decision" d="M155 143L250 183L155 223L60 183Z"/><text x="155" y="183">Valid guess?</text>
+  <path class="arrow" d="M250 183H307"/><text x="276" y="170">No</text>
+  <path class="node" d="M321 161H504L490 205H307Z"/><text x="405" y="183">Explain input error</text>
+  <path class="arrow" d="M497 183H528V100H245"/>
+  <path class="arrow" d="M155 223V263"/><text x="179" y="243">Yes</text>
+  <rect class="node" x="64" y="263" width="182" height="44"/><text x="155" y="285">Count attempt</text>
+  <path class="arrow" d="M155 307V330"/>
+  <path class="node decision" d="M155 330L250 370L155 410L60 370Z"/><text x="155" y="370">Guess correct?</text>
+  <path class="arrow" d="M250 370H307"/><text x="276" y="357">No</text>
+  <path class="node" d="M321 348H504L490 392H307Z"/><text x="405" y="370">Show higher/lower hint</text>
+  <path class="arrow" d="M497 370H548V86H251"/>
+  <path class="arrow" d="M155 410V450"/><text x="179" y="430">Yes</text>
+  <path class="node" d="M72 450H252L238 494H58Z"/><text x="155" y="472">Show final count</text>
+  <path class="arrow" d="M155 494V518"/>
+  <ellipse class="node" cx="155" cy="541" rx="91" ry="23"/><text x="155" y="541">End</text>
+</svg>
+<p>Trace a round with secret <strong>37</strong>. Input <code>abc</code> loops back with zero attempts. Guess <code>50</code> counts as attempt one and loops back after a “try lower” hint. Guess <code>37</code> counts as attempt two and ends the round.</p>
+</section>
+
+<section>
+<h2>Practice with a library borrowing system</h2>
+<ol>
+  <li>Draw the major stages from finding a book to returning it.</li>
+  <li>Expand “borrow a book” into a trigger, inputs, rules, and possible outputs.</li>
+  <li>Draw a flowchart that checks book availability and borrower eligibility. Label the success and failure paths.</li>
+</ol>
+<details>
+<summary>Check a possible design</summary>
+<p>Process stages could be search, select, borrow, and return. The borrow action starts when the borrower requests a selected book. It needs a book ID and a borrower ID. If the book is unavailable, show an availability message. If the borrower is ineligible, show an eligibility message. When both checks pass, record the loan and show its due date.</p>
+</details>
+<p>The three labels follow the supplied <cite>Design Diagrams</cite> guide. Process and action diagrams can use different notations. A flowchart can describe one action or a whole process, depending on what you need to trace.</p>
+<p>See the <a href="../index.html#guessing-game-process-design">Process Design topic</a> for a longer guessing-game example.</p>
+</section>
+</main>
+</body>
+</html>

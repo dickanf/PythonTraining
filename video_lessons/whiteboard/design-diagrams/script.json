@@ -1,0 +1,26 @@
+[
+  [
+    1,
+    11.7,
+    "Start with the guessing game in the center. Branch out to setup, play, and results. These branches group related ideas.",
+    "Start with the guessing game in the center. Branch out to setup, play, and results. These branches group related ideas."
+  ],
+  [
+    13,
+    23.7,
+    "Process design maps the whole round. Set it up, play the game, and show the result. These are the major stages.",
+    "Process design maps the whole round. Set it up, play the game, and show the result. These are the major stages."
+  ],
+  [
+    25,
+    35.7,
+    "Action design zooms into one guess. List its inputs, the rules for checking and counting it, and the possible outputs.",
+    "Action design zooms into one guess. List its inputs, the rules for checking and counting it, and the possible outputs."
+  ],
+  [
+    37,
+    47.7,
+    "A flowchart shows the next step on each path. Invalid and wrong guesses loop back. A correct guess ends the round.",
+    "A flowchart shows the next step on each path. Invalid and wrong guesses loop back. A correct guess ends the round."
+  ]
+]

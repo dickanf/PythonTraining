@@ -5,7 +5,7 @@ export async function build() {
   await W.loadFont('tech', 'fonts/EMSTech.json');
   const response = await fetch('./board.json');
   if (!response.ok) throw new Error('Missing whiteboard panel plan.');
-  const { title, panels, lessonUrl } = await response.json();
+  const { title, panels, lessonUrl, mindMap } = await response.json();
   const timeline = new W.Timeline();
   const dark = new W.Pen('black', W.INK.black, { park: [2100, 1150] });
   const blue = new W.Pen('blue', W.INK.blue, { park: [2100, 1150] });
@@ -19,7 +19,8 @@ export async function build() {
   }
 
   const keys = [];
-  panels.forEach(([heading, lines], index) => {
+  const sequence = mindMap ? [[mindMap.heading, [], mindMap], ...panels] : panels;
+  sequence.forEach(([heading, lines, map], index) => {
     const x = 520 + index * 2460;
     const t = index * 12;
     const focus = x + 980;
@@ -32,22 +33,35 @@ export async function build() {
       const result = row === lines.length - 1;
       write(result ? orange : blue, line, x + 32, 1710 + row * 237, 124, start, start + 1.35);
     });
-    if (index < panels.length - 1) {
+    if (map) {
+      write(dark, map.center, x + 300, 1690, 125, t + 4.9, t + 6.05);
+      map.branches.forEach((branch, index) => {
+        const left = x + 105 + index * 590;
+        const start = t + 6.1 + index * 1.08;
+        draw(blue, W.line(x + 930, 1725, left + 205, 1915, { w: 11 }), start, start + .41);
+        write(orange, branch, left, 2060, 118, start + .42, start + 1.02);
+      });
+    }
+    if (index < sequence.length - 1) {
       draw(blue, W.arrow(x + 1900, 1500, x + 2460 - 90, 1500, { w: 14, head: 56 }),
         t + 9.7, t + 11.85);
     }
   });
-  const dur = panels.length * 12 + 3;
-  keys.push([dur - 1, 3950, 1620, .242], [dur, 3950, 1600, .24]);
+  const dur = sequence.length * 12 + 3;
+  const overviewCenter = 3950 + (sequence.length - 3) * 1230;
+  const overviewScale = .72 / sequence.length;
+  keys.push([dur - 1, overviewCenter, 1620, overviewScale + .002],
+    [dur, overviewCenter, 1600, overviewScale]);
   const camera = new W.Camera(keys);
   const random = mulberry(601);
+  const boardWidth = 8000 + Math.max(0, sequence.length - 3) * 2460;
   const ghosts = Array.from({ length: 26 }, () => {
-    const x = random() * 7600 + 100;
+    const x = random() * (boardWidth - 400) + 100;
     const y = random() * 4120 + 100;
     return W.line(x, y, x + 90 + random() * 140, y + random() * 40,
       { w: 8, alpha: .045, color: '#8aa0c8' });
   });
-  const board = new W.Board(timeline, { ghosts });
+  const board = new W.Board(timeline, { W: boardWidth, ghosts });
   board.objs.push({ draw(ctx, time, view) {
     for (const pen of [dark, blue, orange]) {
       W.drawMarker(ctx, pen, W.penPose(pen, time, camera), view, time);
