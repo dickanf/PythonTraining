@@ -39,7 +39,7 @@ export async function build() {
         const left = x + 105 + index * 590;
         const start = t + 6.1 + index * 1.08;
         draw(blue, W.line(x + 930, 1725, left + 205, 1915, { w: 11 }), start, start + .41);
-        write(orange, branch, left, 2060, 118, start + .42, start + 1.02);
+        write(orange, branch, left, 2060, 94, start + .42, start + 1.02);
       });
     }
     if (index < sequence.length - 1) {

@@ -4,3 +4,6 @@
 .lesson-video summary{color:var(--green);cursor:pointer;font-weight:700}
 .lesson-video video{display:block;width:100%;aspect-ratio:16/9;margin:.65rem 0;background:#0c1824;border-radius:.4rem}
 .lesson-video a{font-size:.9rem}
+.gcse-key{color:var(--muted);font-size:.9rem;margin:.3rem 0 0}
+.gcse-badge{display:inline-flex;align-items:center;gap:.25em;padding:.17em .46em;border:1px solid #a2c8b0;border-radius:.35rem;background:#e7f5e9;color:#174d39;font:700 .68em/1.1 system-ui,sans-serif;vertical-align:.12em;white-space:nowrap}
+.gcse-badge img{width:1.1em;height:1.1em}

@@ -1,0 +1,30 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:07.974
+Use sending a WhatsApp message as the
+example. Put send a message in the center.
+
+00:00:07.974 --> 00:00:11.287
+Branch into chat, message, and status.
+
+00:00:13.000 --> 00:00:19.750
+Process design puts the major stages in
+order. Open the chat, compose and send the
+
+00:00:19.750 --> 00:00:22.301
+message, then check its status.
+
+00:00:25.000 --> 00:00:31.762
+Action design focuses on sending one
+message. Use the chat and draft as inputs.
+
+00:00:31.762 --> 00:00:35.700
+Check for text, then return a status or
+error.
+
+00:00:37.000 --> 00:00:44.499
+The flowchart checks the draft first. A
+blank draft goes back to editing. A failed
+
+00:00:44.499 --> 00:00:47.700
+send can retry. Success shows sent.

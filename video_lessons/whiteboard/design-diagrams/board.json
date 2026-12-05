@@ -1,39 +1,39 @@
 {
-  "title": "Three levels of design diagrams",
+  "title": "Design a WhatsApp message flow",
   "lessonUrl": "https://dickanf.github.io/PythonTraining/training_material/design-diagrams.html",
+  "mindMap": {
+    "heading": "Start with a mind map",
+    "center": "Send a message",
+    "branches": [
+      "Chat",
+      "Message",
+      "Status"
+    ]
+  },
   "panels": [
     [
       "1. Process design",
       [
-        "Scope: one round",
-        "Set up, play, show result",
-        "What are the major stages?"
+        "Open a chat",
+        "Compose and send",
+        "Check send status"
       ]
     ],
     [
       "2. Action design",
       [
-        "Scope: submit one guess",
-        "Inputs, rules, outputs",
-        "What must this action do?"
+        "Action: send one message",
+        "Inputs: chat and draft",
+        "Output: status or error"
       ]
     ],
     [
       "3. Flowchart design",
       [
-        "Invalid or wrong: ask again",
-        "Correct: show result and end",
-        "Which path happens next?"
+        "Blank draft? Keep editing",
+        "Send fails? Retry",
+        "Send succeeds? Show sent"
       ]
     ]
-  ],
-  "mindMap": {
-    "heading": "Start with a mind map",
-    "center": "Guessing game",
-    "branches": [
-      "Setup",
-      "Play",
-      "Result"
-    ]
-  }
+  ]
 }

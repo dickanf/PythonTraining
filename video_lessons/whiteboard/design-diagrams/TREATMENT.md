@@ -1,3 +1,3 @@
 # Three levels of design diagrams
 
-Start by drawing a mind map with Guessing game in the center and three branches: Setup, Play, and Result. Turn those ideas into ordered process stages, zoom into submitting one guess, then trace the decision paths. End with the worksheet URL.
+Use a simplified WhatsApp text message as the example. Start with a mind map, order the major process stages, specify the send action, then trace blank draft, failed send, and success paths. End with the worksheet URL.
